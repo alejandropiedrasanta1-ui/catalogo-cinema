@@ -96,6 +96,7 @@ class Estado(QObject):
         self.docs = {}
         self.seleccion = []                  # [(rel, id)]
         self._pix = {}
+        self._img = {}                       # QImage leídas en segundo plano (precargar)
         self._mini_total = 0
         self._mini_hechos = 0
         self.trabajador = Trabajador()
@@ -125,6 +126,7 @@ class Estado(QObject):
         self.secciones = catalogo.escanear(self.cfg["carpeta_catalogo"])
         self.docs = {d.rel: d for ds in self.secciones.values() for d in ds}
         self.seleccion = [s for s in self.seleccion if s[0] in self.docs]
+        self.precargar()
         self.catalogo_cambiado.emit()
         self.preparar_miniaturas()
 
@@ -163,20 +165,46 @@ class Estado(QObject):
 
     LADO_LIGERO = 720   # las tarjetas usan una copia liviana; «Ver en grande» carga la de 2048 px
 
+    def precargar(self):
+        """Lee las copias livianas en un hilo aparte (QImage se puede leer fuera del hilo de la ventana),
+        así la pantalla del catálogo no se congela al mostrarse por primera vez."""
+        import threading
+        items = [(d.rel, p["id"]) for d in self.visibles() for p in self.indice.paginas(d.rel)]
+
+        def leer():
+            for rel, pid in items:
+                ruta = self.indice.miniatura(rel, pid)
+                if not ruta:
+                    continue
+                ligera = ruta.with_name(ruta.stem + "-ligera.jpg")
+                if ligera.exists() and (rel, pid) not in self._img:
+                    img = QImageReader(str(ligera)).read()
+                    if not img.isNull():
+                        self._img[(rel, pid)] = img
+        threading.Thread(target=leer, daemon=True).start()
+
     def pixmap(self, rel, pid, grande=False):
         clave = (rel, pid, grande)
         if clave not in self._pix:
             ruta = self.indice.miniatura(rel, pid)
             pm = None
             if ruta:
-                lector = QImageReader(str(ruta))
-                if not grande:
-                    t = lector.size()
-                    lado = max(t.width(), t.height())
-                    if lado > self.LADO_LIGERO:
-                        e = self.LADO_LIGERO / lado
-                        lector.setScaledSize(QSize(round(t.width() * e), round(t.height() * e)))
-                img = lector.read()
+                ligera = ruta.with_name(ruta.stem + "-ligera.jpg")
+                if not grande and (rel, pid) in self._img:  # ya leída en segundo plano
+                    img = self._img.pop((rel, pid))
+                elif not grande and ligera.exists():        # copia de 720 px: carga unas 4 veces más rápido
+                    img = QImageReader(str(ligera)).read()
+                else:
+                    lector = QImageReader(str(ruta))
+                    if not grande:
+                        t = lector.size()
+                        lado = max(t.width(), t.height())
+                        if lado > self.LADO_LIGERO:
+                            e = self.LADO_LIGERO / lado
+                            lector.setScaledSize(QSize(round(t.width() * e), round(t.height() * e)))
+                    img = lector.read()
+                    if not grande and not img.isNull():     # se guarda la copia liviana para la próxima vez
+                        img.save(str(ligera), "JPG", 90)
                 pm = QPixmap.fromImage(img) if not img.isNull() else None
             if grande:   # pocas en memoria (≈20 MB cada una)
                 for k in [k for k in self._pix if k[2]][:-3]:

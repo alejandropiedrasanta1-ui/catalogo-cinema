@@ -165,21 +165,27 @@ class Indice:
                 nombre = f"{pag['id']}-{firma}-v{VERSION_MINI}.jpg"
 
                 def miniatura(pag=pag, nombre=nombre):
+                    import io
                     sesion.pagina(pag["rect"], pag.get("visibles"))
                     w, h = pag["rect"][2], pag["rect"][3]
-                    tmp = sesion.guardar(rutas.TRABAJO / "miniatura.png")
-                    if max(w, h) < LADO_MINI:   # página chica: se amplía con IA para verla nítida
+                    if max(w, h) >= LADO_MINI:   # PhotoCraft la dibuja ya a su tamaño (más rápido que guardar el PNG)
+                        im = Image.open(io.BytesIO(sesion.dibujar(LADO_MINI))).convert("RGB")
+                    else:                        # página chica: se amplía con IA para verla nítida
+                        tmp = sesion.guardar(rutas.TRABAJO / "miniatura.png")
                         f = LADO_MINI / max(w, h)
                         ampliar.ampliar(tmp, round(w * f), round(h * f), tmp)
-                    with Image.open(tmp) as im:
-                        im = im.convert("RGB")
-                        im.thumbnail((LADO_MINI, LADO_MINI), Image.LANCZOS)
-                        im.save(carpeta / nombre, "JPEG", quality=92, subsampling=0, optimize=True)
-                    tmp.unlink(missing_ok=True)
+                        with Image.open(tmp) as abierta:
+                            im = abierta.convert("RGB")
+                        tmp.unlink(missing_ok=True)
+                    im.thumbnail((LADO_MINI, LADO_MINI), Image.LANCZOS)
+                    im.save(carpeta / nombre, "JPEG", quality=92, subsampling=0, optimize=True)
+                    lig = im.copy(); lig.thumbnail((720, 720), Image.LANCZOS)        # copia liviana para las tarjetas
+                    lig.save(carpeta / (Path(nombre).stem + "-ligera.jpg"), "JPEG", quality=90)
                 sesion.con_reintento(doc.ruta, pasos, firma, miniatura)
                 minis[str(pag["id"])] = nombre
+            vigentes = set(minis.values()) | {Path(n).stem + "-ligera.jpg" for n in minis.values()}
             for viejo in carpeta.glob("*.jpg"):
-                if viejo.name not in minis.values():
+                if viejo.name not in vigentes:
                     viejo.unlink(missing_ok=True)
             self.datos[doc.rel] = dict(clave=clave, firma=firma, ancho=info["width"], alto=info["height"],
                                        ppi=info.get("resolution") or 72, paginas=paginas, miniaturas=minis,

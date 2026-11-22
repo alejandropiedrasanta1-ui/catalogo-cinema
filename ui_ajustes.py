@@ -146,9 +146,7 @@ class AjustesInterface(QWidget):
 
     def _preparar_hd(self):
         e = self.estado
-        nivel = e.cfg.get("calidad_envio", "alta")
-        if nivel == "normal":
-            nivel = "alta"
+        nivel = "maxima"          # el catálogo HD siempre en la mejor calidad (que nada se pixelee con zoom)
         secciones = {s: e.visibles(s) for s in e.secciones if e.visibles(s)}
         destino, calidad = self._carpeta_hd(), e.cfg.get("calidad_jpg", 95)
         self.b_hd.setEnabled(False)
