@@ -8,3 +8,5 @@ empaquetar/dist*/
 empaquetar/*.zip
 recursos/realesrgan/realesrgan-ncnn-vulkan
 *.log
+
+ARCHIVO/
