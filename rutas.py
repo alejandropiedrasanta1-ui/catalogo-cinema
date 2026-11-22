@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 APP = "Catalogo Cinema Productions"
-VERSION = "1.2.4"
+VERSION = "1.2.5"
 ES_WINDOWS = sys.platform.startswith("win")
 ES_MAC = sys.platform == "darwin"
 CONGELADO = getattr(sys, "frozen", False)
@@ -59,6 +59,21 @@ CATALOGO_HD_INCLUIDO = RECURSOS / "CATALOGO HD"          # JPG + PDF de cada sec
 CATALOGO_HD_DOCUMENTOS = Path.home() / "Documents" / APP / "CATALOGO HD"
 
 
+def armar_pdfs_catalogo_hd(carpeta):
+    """El instalador trae solo los JPG (así pesa la mitad); aquí se arma el PDF de cada sección con esos mismos
+    JPG, sin recomprimir (misma calidad), según manifest.json."""
+    import json
+    manifest = carpeta / "manifest.json"
+    if not manifest.exists():
+        return
+    import envio
+    for seccion, datos in json.loads(manifest.read_text(encoding="utf-8")).items():
+        paginas = [(carpeta / seccion / nombre, ppi) for nombre, ppi in datos["paginas"]
+                   if (carpeta / seccion / nombre).exists()]
+        if paginas:
+            envio.armar_pdf(paginas, carpeta / seccion / datos["pdf"])
+
+
 def copiar_catalogo_hd():
     """La primera vez (y en cada versión nueva) copia el catálogo HD incluido a Documentos para tenerlo a mano."""
     import shutil
@@ -69,6 +84,7 @@ def copiar_catalogo_hd():
         if marca.exists() and marca.read_text(encoding="utf-8").strip() == VERSION:
             return
         shutil.copytree(CATALOGO_HD_INCLUIDO, CATALOGO_HD_DOCUMENTOS, dirs_exist_ok=True)
+        armar_pdfs_catalogo_hd(CATALOGO_HD_DOCUMENTOS)
         marca.write_text(VERSION, encoding="utf-8")
     except OSError:
         pass                                              # sin permiso o sin espacio: el programa sigue igual

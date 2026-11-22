@@ -33,7 +33,7 @@ try:
             ultimo[0] = time.time()
             print(f"{h}/{t} {txt}", flush=True)
     destino = os.path.join(raiz, "CATALOGO HD")
-    envio.catalogo_hd(sesion, indice, ed, docs, secciones, destino, nivel, cfg.get("calidad_jpg", 95), avisar)
+    envio.catalogo_hd(sesion, indice, ed, docs, secciones, destino, nivel, 80, avisar)   # liviano (igual que el programa)
     print("ok", destino, f"{(time.time() - t0) / 60:.1f} min", flush=True)
 finally:
     sesion.cerrar()

@@ -18,6 +18,9 @@ def aplicar_tema(nombre):
     setTheme({"Claro": Theme.LIGHT, "Sistema": Theme.AUTO}.get(nombre, Theme.DARK))
 
 
+CALIDAD_HD = 80   # catálogo HD: liviano para compartir; a 6600 px se ve igual que en calidad 95
+
+
 class Fila(QWidget):
     def __init__(self, titulo, descripcion, derecha):
         super().__init__()
@@ -148,7 +151,7 @@ class AjustesInterface(QWidget):
         e = self.estado
         nivel = "maxima"          # el catálogo HD siempre en la mejor calidad (que nada se pixelee con zoom)
         secciones = {s: e.visibles(s) for s in e.secciones if e.visibles(s)}
-        destino, calidad = self._carpeta_hd(), e.cfg.get("calidad_jpg", 95)
+        destino, calidad = self._carpeta_hd(), CALIDAD_HD
         self.b_hd.setEnabled(False)
         self.f_hd.desc.setText("Preparando… puedes seguir usando el programa.")
 

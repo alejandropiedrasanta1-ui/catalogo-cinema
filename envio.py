@@ -89,8 +89,9 @@ def _escribir(origen, destino, calidad, ppi):
         if destino.suffix.lower() == ".png":
             im.save(destino, "PNG", dpi=(ppi, ppi), compress_level=6)
         else:
-            im.convert("RGB").save(destino, "JPEG", quality=int(calidad), subsampling=0, optimize=True,
-                                   dpi=(ppi, ppi))
+            # calidad alta (≥90): color completo 4:4:4; liviana (catálogo HD): 4:2:0 progresivo, a 6600 px no se nota
+            im.convert("RGB").save(destino, "JPEG", quality=int(calidad), subsampling=0 if int(calidad) >= 90 else 2,
+                                   optimize=True, progressive=int(calidad) < 90, dpi=(ppi, ppi))
     return destino
 
 
