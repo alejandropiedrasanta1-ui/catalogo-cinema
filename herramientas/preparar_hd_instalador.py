@@ -8,7 +8,9 @@ from pathlib import Path
 from PIL import Image
 
 PROG = Path(__file__).resolve().parents[1]
-ORIGEN = PROG / "CATALOGO" / "CATALOGO HD"
+ORIGEN = PROG.parent / "CATALOGO HD"          # …\CATAGOLO COMPLETO\CATALOGO HD (fuera de PROGRAMA)
+if not ORIGEN.is_dir():
+    ORIGEN = PROG / "CATALOGO" / "CATALOGO HD"   # ubicación anterior
 DESTINO = PROG / "empaquetar" / "catalogo_hd_ligero" / "CATALOGO HD"
 CALIDAD = 85
 CARTA = 11.0          # pulgadas del lado mayor de la página en el PDF (carta)

@@ -1,0 +1,116 @@
+⚠ ACTIVIDADES/VERSION 3/PSD/cabina de fotoso catalogo v2.psd · Página 1: 15 textos, 31 fotos · 1 textos cambian al editarlos:
+      capa 207 «PRODUCTIONS» dif 51.3: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_actividad de zanco.psd · Página 1: 8 textos, 13 fotos · 1 textos cambian al editarlos:
+      capa 48 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_audio_guest.psd · Página 1: 15 textos, 19 fotos · 1 textos cambian al editarlos:
+      capa 208 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_cabina 360.psd · Página 1: 19 textos, 18 fotos · 1 textos cambian al editarlos:
+      capa 208 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_espejo magico.psd · Página 1: 16 textos, 16 fotos · 1 textos cambian al editarlos:
+      capa 208 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_fondos.psd · Página 1: 9 textos, 20 fotos · 1 textos cambian al editarlos:
+      capa 48 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_piratecnia.psd · Página 1: 9 textos, 10 fotos · 1 textos cambian al editarlos:
+      capa 44 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_portada.psd · Página 1: 4 textos, 3 fotos · 3 textos cambian al editarlos:
+      capa 325 «que tu fiesta sea  inolvidable» dif 33.8: 'que tu fiesta sea  / inolvidable'
+      capa 322 «Hacemos» dif 23.3: 'Hacemos'
+      capa 215 «PRODUCTIONS» dif 56.4: 'PRODUCTIONS'
+⚠ ACTIVIDADES/VERSION 3/PSD/Catalogo_show de cabezones.psd · Página 1: 13 textos, 17 fotos · 1 textos cambian al editarlos:
+      capa 208 «PRODUCTIONS» dif 51.4: 'PRODUCTIONS'
+⚠ ALBUM/PSD/catalogo album portada.psd · Página 1: 2 textos, 4 fotos · 1 textos cambian al editarlos:
+      capa 24 «Historias» dif 78.5: 'Historias'
+⚠ ALBUM/PSD/PAGINA 1 ALBUM.psd · Página 1: 5 textos, 7 fotos · 1 textos cambian al editarlos:
+      capa 22 «PRODUCTIONS» dif 58.5: 'PRODUCTIONS'
+⚠ ALBUM/PSD/PAGINA 2 ALBUM.psd · Página 1: 5 textos, 6 fotos · 1 textos cambian al editarlos:
+      capa 22 «PRODUCTIONS» dif 58.5: 'PRODUCTIONS'
+⚠ ALBUM/PSD/PAGINA 3 ALBUM.psd · Página 1: 5 textos, 5 fotos · 1 textos cambian al editarlos:
+      capa 24 «PRODUCTIONS» dif 58.4: 'PRODUCTIONS'
+⚠ AUDIOVISUALES/PSD/AUDIOVISUAL/PAQUETE #1.psd · Página 1: 6 textos, 8 fotos · 2 textos cambian al editarlos:
+      capa 31 «Cobertura en toda  Guatemala, donde nos  necesites.» dif 17.9: 'Cobertura en toda /  Guatemala, donde nos  / necesites.'
+      capa 22 «PRODUCTIONS» dif 58.5: 'PRODUCTIONS'
+⚠ AUDIOVISUALES/PSD/AUDIOVISUAL/PAQUETE #2.psd · Página 1: 6 textos, 8 fotos · 2 textos cambian al editarlos:
+      capa 30 «Cobertura en toda  Guatemala, donde nos  necesites.» dif 17.9: 'Cobertura en toda /  Guatemala, donde nos  / necesites.'
+      capa 21 «PRODUCTIONS» dif 58.5: 'PRODUCTIONS'
+⚠ AUDIOVISUALES/PSD/AUDIOVISUAL/PAQUETE #3.psd · Página 1: 6 textos, 10 fotos · 2 textos cambian al editarlos:
+      capa 38 «Cobertura en toda  Guatemala, donde nos  necesites.» dif 17.9: 'Cobertura en toda /  Guatemala, donde nos  / necesites.'
+      capa 29 «PRODUCTIONS» dif 58.5: 'PRODUCTIONS'
+✗ AUDIOVISUALES/PSD/AUDIOVISUAL/PAQUETE #4.psd · Página 1: ERROR unrecognized data stream contents when reading image file
+⚠ AUDIOVISUALES/PSD/SERVICIOS/BANNER.psd · Página 1: 15 textos, 3 fotos · 11 textos cambian al editarlos:
+      capa 28 «“Aplican Restricciones”» dif 41.4: '“Aplican Restricciones”'
+      capa 27 «PROMO POR ESTE MES» dif 55.7: 'PROMO POR ESTE MES'
+      capa 26 «desde» dif 48.6: 'desde'
+      capa 25 «Q50.00» dif 60.2: 'Q50.00'
+      capa 16 «Minuto Extra» dif 58.2: 'Minuto Extra'
+      capa 15 «y Fotografías» dif 48.4: 'y Fotografías'
+      capa 14 «Tomas aéreas» dif 43.8: 'Tomas aéreas'
+      capa 13 «Audiovisuales» dif 62.3: 'Audiovisuales'
+      capa 11 «Producciones» dif 71.6: 'Producciones'
+      capa 7 «VIDEOS» dif 89.3: 'VIDEOS'
+      capa 5 «COMERCIALES» dif 101.4: 'COMERCIALES'
+⚠ AUDIOVISUALES/PSD/SERVICIOS/CAFETERIA.psd · Página 1: 3 textos, 3 fotos · 3 textos cambian al editarlos:
+      capa 31 « ¡agenda tu cita con nosotros!» dif 73.5: ' ¡agenda tu cita con nosotros!'
+      capa 26 «videos Comerciales» dif 91.3: 'videos Comerciales'
+      capa 24 «CAFETERIA» dif 71.7: 'CAFETERIA'
+⚠ AUDIOVISUALES/PSD/SERVICIOS/hoteles.psd · Página 1: 3 textos, 4 fotos · 3 textos cambian al editarlos:
+      capa 21 « ¡agenda tu cita con nosotros!» dif 52.8: ' ¡agenda tu cita con nosotros!'
+      capa 16 «videos Comerciales» dif 91.3: 'videos Comerciales'
+      capa 14 «HOTELES» dif 38.5: 'HOTELES'
+⚠ AUDIOVISUALES/PSD/SERVICIOS/RESTAURANTE.psd · Página 1: 3 textos, 3 fotos · 3 textos cambian al editarlos:
+      capa 25 « ¡agenda tu cita con nosotros!» dif 76.8: ' ¡agenda tu cita con nosotros!'
+      capa 20 «videos Comerciales» dif 91.3: 'videos Comerciales'
+      capa 18 «RESTAURANTE» dif 86.5: 'RESTAURANTE'
+⚠ AUDIOVISUALES/PSD/SERVICIOS/salon de belleza.psd · Página 1: 3 textos, 2 fotos · 2 textos cambian al editarlos:
+      capa 17 « ¡agenda tu cita con nosotros!» dif 58.8: ' ¡agenda tu cita con nosotros!'
+      capa 13 «videos Comerciales» dif 91.3: 'videos Comerciales'
+⚠ AUDIOVISUALES/PSD/SERVICIOS/OTROS/proceso de vide/portafolio DE VIDEO.psd · Página 1: 34 textos, 35 fotos · 25 textos cambian al editarlos:
+      capa 121 «Estilos Diversos» dif 4.7: 'Estilos Diversos'
+      capa 120 «Grabaciones Nocturnas» dif 4.5: 'Grabaciones Nocturnas'
+      capa 119 «Videos Promocionales» dif 4.1: 'Videos Promocionales'
+      capa 118 «videos comerciales» dif 4.3: 'videos comerciales'
+      capa 98 «TU VISIBILIDAD UN 1000%» dif 92.3: 'TU VISIBILIDAD UN 1000%'
+      capa 97 «USA EL CONTENIDO VERTICAL PARA AUMENTAR» dif 85.0: 'USA EL CONTENIDO VERTICAL PARA AUMENTAR'
+      capa 96 «LLEGA MUY LEJOS» dif 106.4: 'LLEGA MUY LEJOS'
+      capa 95 «TIKTOK - SHORTS - REELS» dif 85.0: 'TIKTOK - SHORTS - REELS'
+      capa 94 «VERTICAL VERTICAL VERTICAL VERTICAL VERTICAL copia» dif 38.8: 'VERTICAL VERTICAL VERTICAL VERTICAL VERTICAL'
+      capa 93 «VERTICAL VERTICAL VERTICAL VERTICAL VERTICAL» dif 38.8: 'VERTICAL VERTICAL VERTICAL VERTICAL VERTICAL'
+      capa 92 «MILLONES DE VISTAS» dif 69.1: 'MILLONES DE VISTAS'
+      capa 91 «HERRAMIENTAS» dif 95.5: 'HERRAMIENTAS'
+      capa 73 «Posproducción» dif 42.8: 'Posproducción'
+      capa 71 «RENDERS» dif 53.1: 'RENDERS'
+      capa 70 «NARRAción» dif 44.8: 'NARRAción'
+      capa 69 «Edición» dif 43.9: 'Edición'
+      capa 68 «Grabación» dif 20.5: 'Grabación'
+      capa 63 «SERVICIOS» dif 60.8: 'SERVICIOS'
+      capa 48 «PODCAST» dif 4.4: 'PODCAST'
+      capa 47 «CORTOMETRAJES» dif 4.1: 'CORTOMETRAJES'
+      capa 43 «EXPERIENCIA» dif 58.8: 'EXPERIENCIA'
+      capa 40 «VIDEOS» dif 59.1: 'VIDEOS'
+      capa 17 «hacemos tus ideas realidad» dif 4.2: 'hacemos tus ideas realidad'
+      capa 16 «CINEMA PRODUCTIONS» dif 16.2: 'CINEMA PRODUCTIONS'
+      capa 14 «VIDEOCLIPS» dif 62.7: 'VIDEOCLIPS'
+✓ BODAS/VERSION 4/BODAS-PAQUETES.psd · Page 2: 13 textos, 12 fotos
+✓ BODAS/VERSION 4/BODAS-PAQUETES.psd · Page 3: 16 textos, 13 fotos
+✓ BODAS/VERSION 4/BODAS-PAQUETES.psd · Page 4: 15 textos, 14 fotos
+✓ BODAS/VERSION 4/BODAS-PAQUETES.psd · Page 5: 15 textos, 22 fotos
+⚠ EXTRAS/HORA EXTRA.psd · Página 1: 13 textos, 1 fotos · 13 textos cambian al editarlos:
+      capa 33 «EN VIDEO» dif 66.4: 'EN VIDEO'
+      capa 32 «Q750» dif 86.7: 'Q750'
+      capa 31 «1 HORA» dif 57.3: '1 HORA'
+      capa 30 «Q500» dif 89.0: 'Q500'
+      capa 29 «30 MINUTOS» dif 62.1: '30 MINUTOS'
+      capa 28 «Q250» dif 80.3: 'Q250'
+      capa 27 «10 MINUTOS» dif 56.3: '10 MINUTOS'
+      capa 26 «PRODUCTIONS» dif 54.6: 'PRODUCTIONS'
+      capa 24 «TIEMPO EXTRA» dif 61.4: 'TIEMPO EXTRA'
+      capa 9 «tiempo extra» dif 25.2: 'tiempo extra'
+      capa 8 «tiempo extra» dif 15.1: 'tiempo extra'
+      capa 7 «hora extra copia 3» dif 14.8: 'hora extra'
+      capa 6 «tiempo extra» dif 46.5: 'tiempo extra'
+⚠ EXTRAS/RESERVA TU FECHA.psd · Página 1: 22 textos, 0 fotos · 2 textos cambian al editarlos:
+      capa 24 «Pie dorado» dif 5.4: 'NUESTRO COMPROMISO'
+      capa 5 «Paso 1 línea 1» dif 5.4: 'COMPROBANTE'
+✓ QUINCEAÑOS/VERSION 4/XV-PAQUETES.psd · Page 2: 13 textos, 17 fotos
+✓ QUINCEAÑOS/VERSION 4/XV-PAQUETES.psd · Page 3: 16 textos, 19 fotos
+✓ QUINCEAÑOS/VERSION 4/XV-PAQUETES.psd · Page 4: 15 textos, 21 fotos
+✓ QUINCEAÑOS/VERSION 4/XV-PAQUETES.psd · Page 5: 15 textos, 24 fotos

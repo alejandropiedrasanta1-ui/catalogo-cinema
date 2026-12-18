@@ -30,8 +30,10 @@ else:
 # catálogo HD (JPG + PDF de cada sección): el programa lo copia a Documentos al abrir (rutas.copiar_catalogo_hd)
 #   se usa la copia liviana (solo JPG calidad 85, herramientas/preparar_hd_instalador.py); los PDF se arman al instalar
 HD = RAIZ / "empaquetar" / "catalogo_hd_ligero" / "CATALOGO HD"
-if not HD.is_dir():
-    HD = RAIZ / "CATALOGO" / "CATALOGO HD"
+for otra in (RAIZ.parent / "CATALOGO HD",          # …\CATAGOLO COMPLETO\CATALOGO HD (fuera de PROGRAMA)
+             RAIZ / "CATALOGO" / "CATALOGO HD"):   # GitHub Actions (Mac) lo descarga aquí
+    if not HD.is_dir():
+        HD = otra
 if HD.is_dir():
     datas.append((str(HD), "CATALOGO HD"))
 

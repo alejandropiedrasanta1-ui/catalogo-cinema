@@ -13,6 +13,7 @@ Las correcciones cambian solo las letras necesarias (los colores y estilos de ca
   python herramientas/corregir_textos.py --aplicar  guarda las correcciones seguras en ediciones.json
 Escribe el informe en herramientas/informe_correcciones.txt
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -88,7 +89,7 @@ def _render(ses, pag, pasos_extra=()):
     d["editado"] = prueba   # pagina() vuelve a esta instantánea: con los cambios de prueba puestos
     try:
         ses.pagina(pag["rect"], pag.get("visibles"))
-        ruta = ses.guardar(rutas.TRABAJO / "prueba_texto.png")
+        ruta = ses.guardar(rutas.TRABAJO / f"prueba_texto_{os.getpid()}.png")   # uno por proceso
         im = Image.open(ruta).convert("RGB")
         im.load()
         ruta.unlink(missing_ok=True)

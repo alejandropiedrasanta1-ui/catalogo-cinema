@@ -143,7 +143,11 @@ class Indice:
         if e.get("clave") != clave or e.get("vmini") != VERSION_MINI:
             return False
         if e.get("error"):
-            return True   # ya falló con este mismo archivo: no se reintenta solo
+            # ya falló con este mismo archivo: no se reintenta solo… salvo que faltara PhotoCraft y ya esté
+            if "No se encontró PhotoCraft" in e["error"]:
+                import photocraft
+                return not photocraft.buscar_photocraft()
+            return True
         return e.get("firma") == firma and all(self.miniatura(doc.rel, p["id"]) for p in e.get("paginas") or [])
 
     def procesar(self, sesion, doc, ed, avisar=None):

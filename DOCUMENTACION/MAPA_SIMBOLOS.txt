@@ -1,0 +1,643 @@
+ampliar.py:18-30  def  ejecutable  Windows: realesrgan-ncnn-vulkan.exe · Mac: realesrgan-ncnn-vulkan (versión oficial para macOS, usa Metal vía
+ampliar.py:33-34  def  disponible
+ampliar.py:37-41  def  _lanczos
+ampliar.py:44-71  def  ampliar  Amplía la imagen origen (PNG) a ancho×alto y la guarda en destino (PNG). Devuelve "ia" o "lanczos".
+app.py:25-46  class  _Marca
+app.py:26-30  met  _Marca.__init__
+app.py:32-46  met  _Marca.paintEvent
+app.py:49-110  class  Ventana
+app.py:50-77  met  Ventana.__init__
+app.py:79-85  met  Ventana.ajustar_a_pantalla
+app.py:87-89  met  Ventana._abrir_editor
+app.py:91-95  met  Ventana._contar
+app.py:97-100  met  Ventana._buscar
+app.py:102-104  met  Ventana._guardar
+app.py:106-110  met  Ventana.closeEvent
+app.py:113-129  def  main
+catalogo.py:21-26  class  Doc
+catalogo.py:29-47  def  escanear  {sección: [Doc]} en orden alfabético.
+catalogo.py:50-51  def  _orden_natural
+catalogo.py:57-75  def  paginas_de  Las páginas del PSD:
+catalogo.py:78-92  def  capas_de_pagina  Las capas de una página como lista plana [(capa, profundidad)], en el orden del panel de capas.
+catalogo.py:95-97  def  _clave_archivo
+catalogo.py:100-101  def  _carpeta_mini
+catalogo.py:104-214  class  Indice  indice.json: {rel: {clave, firma, ancho, alto, ppi, paginas: [{id, nombre, rect}], miniaturas: {id: archivo},
+catalogo.py:108-112  met  Indice.__init__
+catalogo.py:114-118  met  Indice.guardar
+catalogo.py:120-121  met  Indice.de
+catalogo.py:123-124  met  Indice.paginas
+catalogo.py:126-127  met  Indice.pagina
+catalogo.py:129-135  met  Indice.miniatura
+catalogo.py:137-151  met  Indice.vigente
+catalogo.py:153-205  met  Indice.procesar  Abre el PSD, aplica las ediciones y dibuja la miniatura de cada página.
+catalogo.py:207-214  met  Indice.olvidar  Borra las miniaturas (de un PSD o de todos) para que se vuelvan a hacer.
+catalogo_cinema.py:10-27  def  _verificar  Arma la ventana completa sin mostrarla (sirve también en la Mac de GitHub Actions).
+catalogo_cinema.py:30-78  def  _captura
+catalogo_cinema.py:81-87  main  __main__
+config.py:21-25  def  _leer
+config.py:28-32  def  _escribir
+config.py:35-46  def  cargar
+config.py:49-50  def  guardar
+config.py:53-92  class  Ediciones  Por PSD: {"textos": {id: texto}, "visibles": {id: bool}, "imagenes": {id: ruta}, "nombres": {id: nombre}}.
+config.py:59-67  met  Ediciones.__init__  Se guardan JUNTO AL CATÁLOGO (<carpeta del catálogo>/ediciones.json: viajan con los PSD a otra
+config.py:69-71  met  Ediciones.de
+config.py:73-78  met  Ediciones.poner
+config.py:80-89  met  Ediciones.guardar
+config.py:91-92  met  Ediciones.firma
+config.py:95-96  def  vacia
+config.py:99-103  def  firma
+config.py:106-112  def  reemplazos  Cambios mínimos de antes → despues como [{start, end, text}], del final al principio (así los índices
+config.py:115-129  def  pasos  Los cambios como pasos de PhotoCraft: primero fotos, luego textos y capas visibles.
+DOCUMENTACION/generar_mapa.py:48-49  def  lineas_fin
+DOCUMENTACION/generar_mapa.py:52-53  def  primera
+DOCUMENTACION/generar_mapa.py:56-78  def  analizar
+DOCUMENTACION/generar_mapa.py:81-84  def  archivos
+DOCUMENTACION/generar_mapa.py:87-127  def  main
+DOCUMENTACION/generar_mapa.py:130-131  main  __main__
+empaquetar/mac/crear_fondo_dmg.py:21-22  def  fuente
+empaquetar/mac/crear_fondo_dmg.py:25-35  def  centrado
+empaquetar/mac/crear_fondo_dmg.py:38-44  def  linea_mixta  Una línea centrada con trozos de distinta fuente/color: [(texto, fuente, color), ...].
+empaquetar/mac/crear_fondo_dmg.py:47-118  def  fondo
+empaquetar/mac/crear_fondo_dmg.py:121-125  main  __main__
+empaquetar/windows/crear_ico.py:24-36  def  render_svg
+empaquetar/windows/crear_ico.py:39-50  def  main
+empaquetar/windows/crear_ico.py:53-54  main  __main__
+envio.py:26-27  def  limpio
+envio.py:30-38  def  carpeta_envio
+envio.py:41-46  def  factor
+envio.py:49-51  def  tamano_final
+envio.py:54-61  def  archivo_hd  Dónde queda en caché la página ampliada (cambia si cambia el PSD, sus ediciones o la calidad).
+envio.py:64-69  def  en_cache
+envio.py:72-80  def  segundos_estimados
+envio.py:83-95  def  _escribir
+envio.py:98-117  def  pagina_hd  La página como imagen de la calidad pedida (ruta). abrir() deja el PSD abierto (solo si hace falta).
+envio.py:120-135  def  guardar_pagina  Guarda la página (destino .jpg o .png) en la calidad elegida. Devuelve (ruta, ppi final).
+envio.py:138-145  def  _poner_dpi  Cambia la resolución anotada del JPG (bytes 13-17 del encabezado JFIF) sin volver a comprimir.
+envio.py:148-206  def  exportar  items: [(rel, id de página)]. Devuelve {"carpeta", "imagenes": [...], "pdf": ruta o None}.
+envio.py:212-239  def  catalogo_hd  «Pulir todo el catálogo»: amplía con IA todas las páginas y deja en destino una carpeta por sección
+envio.py:242-267  def  preparar_hd  Deja en caché las páginas ampliadas con IA (para que luego enviar sea instantáneo).
+envio.py:270-308  def  armar_pdf  PDF con una página por JPG [(ruta, ppi)], insertando el JPG tal cual (sin recomprimir).
+estado.py:15-79  class  Trabajador  Cola de trabajos. Los urgentes (vista del editor, exportar) pasan antes que las miniaturas.
+estado.py:21-27  met  Trabajador.__init__
+estado.py:29-35  met  Trabajador.enviar
+estado.py:37-40  met  Trabajador.cancelar
+estado.py:42-45  met  Trabajador.pendientes  Trabajos en cola más el que está corriendo.
+estado.py:47-48  met  Trabajador.principal
+estado.py:50-54  met  Trabajador.detener
+estado.py:56-79  met  Trabajador.run
+estado.py:82-250  class  Estado
+estado.py:90-105  met  Estado.__init__
+estado.py:107-109  met  Estado.configurar_sesion
+estado.py:111-123  met  Estado.cerrar  Al cerrar la ventana: se vacía la cola, se cierra PhotoCraft (así el trabajo en curso termina al
+estado.py:126-134  met  Estado.recargar
+estado.py:136-139  met  Estado.visibles
+estado.py:141-152  met  Estado.preparar_miniaturas
+estado.py:154-158  met  Estado._miniaturas_de
+estado.py:160-167  met  Estado._mini_lista
+estado.py:171-187  met  Estado.precargar  Lee las copias livianas en un hilo aparte (QImage se puede leer fuera del hilo de la ventana),
+estado.py:189-216  met  Estado.pixmap
+estado.py:219-220  met  Estado.seleccionada
+estado.py:222-227  met  Estado.alternar
+estado.py:229-233  met  Estado.agregar
+estado.py:235-237  met  Estado.quitar
+estado.py:239-241  met  Estado.poner_seleccion
+estado.py:243-250  met  Estado.nombre_pagina
+estilo.py:33-39  def  degradado  Degradado diagonal de la marca para fondos de héroes, botones y anillos.
+estilo.py:42-45  def  c  Color del tema actual (fondo, panel, sup, sup2, sup3, borde, borde2, texto, texto2, texto3, punto).
+estilo.py:48-51  def  alfa
+estilo.py:54-58  def  tinta  Color de un texto de estado (verde, ámbar, azul…): en el tema claro, más oscuro para que se lea
+estilo.py:61-74  def  boton_principal  El botón principal igual en los dos temas: rojo de la marca con texto e ícono blancos
+estilo.py:77-82  def  mezclar  Color intermedio entre a y b (t de 0 a 1), incluida la transparencia.
+estilo.py:90-111  def  animar  Anima un número de inicio a fin y llama al_cambiar(valor) en cada cuadro. Guarda la animación en
+estilo.py:114-116  def  salto  Pequeño «pop»: 0 → sube a ~1.08 → 1 (para marcar un cambio de estado).
+estilo.py:119-128  def  fuente_numeros  Letra para montos: cifras tabulares (todas del mismo ancho) y peso fuerte.
+estilo.py:142-166  def  pixmap_icono  El ícono de línea teñido de un color, del tamaño pedido (en px lógicos).
+estilo.py:169-171  def  icono  QIcon de línea para botones (color por defecto: el del texto del tema).
+estilo.py:174-201  class  Icono  Ícono de línea pintado (cambia de color con el tema si no se fija uno).
+estilo.py:177-181  met  Icono.__init__
+estilo.py:183-188  met  Icono.poner
+estilo.py:190-201  met  Icono.paintEvent
+estilo.py:205-293  class  Tarjeta  Superficie redondeada con borde fino. Opcional: franja de color arriba (acento), anillo de
+estilo.py:211-225  met  Tarjeta.__init__
+estilo.py:227-229  met  Tarjeta._poner_t
+estilo.py:231-236  met  Tarjeta.marcar
+estilo.py:238-242  met  Tarjeta.resaltar
+estilo.py:244-248  met  Tarjeta.enterEvent
+estilo.py:250-254  met  Tarjeta.leaveEvent
+estilo.py:256-259  met  Tarjeta.mouseReleaseEvent
+estilo.py:261-293  met  Tarjeta.paintEvent
+estilo.py:296-374  class  Pildora  Etiqueta redondeada pintada (estado, conteo, sello). Fondo = color con transparencia.
+estilo.py:300-307  met  Pildora.__init__
+estilo.py:309-310  met  Pildora._color_actual
+estilo.py:312-327  met  Pildora.poner  Cambia el texto y el color (None = gris neutro).
+estilo.py:329-331  met  Pildora._paso
+estilo.py:333-337  met  Pildora._fuente
+estilo.py:339-344  met  Pildora._medir
+estilo.py:346-374  met  Pildora.paintEvent
+estilo.py:377-409  class  Cifra  Monto grande con cifras tabulares (p. ej. el saldo pendiente). Con poner_numero() cuenta del
+estilo.py:381-388  met  Cifra.__init__
+estilo.py:390-392  met  Cifra._pintar_color
+estilo.py:394-397  met  Cifra.poner_color
+estilo.py:399-409  met  Cifra.poner_numero  Muestra formato(valor) contando desde el número anterior (si no estaba visible, sin contar).
+estilo.py:412-424  class  Separador
+estilo.py:413-419  met  Separador.__init__
+estilo.py:421-424  met  Separador.paintEvent
+estilo.py:427-449  class  Atajo  Tecla de atajo (p. ej. «Ctrl+Enter») en una cajita discreta.
+estilo.py:430-440  met  Atajo.__init__
+estilo.py:442-449  met  Atajo._estilo
+herramientas/actividades_franja.py:20-29  def  franja  ids de los rectángulos «Rectángulo 10…» visibles pegados al borde inferior de la página
+herramientas/actividades_franja.py:32-60  def  procesar
+herramientas/actividades_franja.py:63-68  main  __main__
+herramientas/album_marco.py:22-58  def  procesar
+herramientas/album_marco.py:61-66  main  __main__
+herramientas/alinear_servicios.py:32-58  def  procesar
+herramientas/alinear_servicios.py:61-66  main  __main__
+herramientas/auditar_editable.py:22-23  def  visible
+herramientas/auditar_editable.py:26-40  def  capas_visibles  [(capa)] visibles de la página (si un grupo está oculto, sus hijas no cuentan)
+herramientas/auditar_editable.py:43-107  def  main
+herramientas/auditar_editable.py:110-111  main  __main__
+herramientas/corregir_textos.py:41-46  def  _caso
+herramientas/corregir_textos.py:49-61  def  corregir
+herramientas/corregir_textos.py:64-73  def  _caja
+herramientas/corregir_textos.py:76-81  def  _diferencia
+herramientas/corregir_textos.py:84-102  def  _render
+herramientas/corregir_textos.py:105-152  def  main
+herramientas/corregir_textos.py:155-156  main  __main__
+herramientas/medir_alineacion.py:25-53  def  medir
+herramientas/medir_alineacion.py:56-92  def  informe
+herramientas/medir_alineacion.py:95-98  main  __main__
+herramientas/portafolio_ortografia.py:22-30  def  bounds
+herramientas/portafolio_ortografia.py:33-84  def  main
+herramientas/portafolio_ortografia.py:87-88  main  __main__
+herramientas/preparar_hd_instalador.py:21-37  def  main
+herramientas/preparar_hd_instalador.py:40-41  main  __main__
+herramientas/psd_xv_bodas/agrandar_lista.py:25-27  def  caja
+herramientas/psd_xv_bodas/agrandar_lista.py:30-41  def  filas_de  Separa la lista en filas (ícono, título, estrella, detalle…) usando las líneas doradas como divisiones.
+herramientas/psd_xv_bodas/agrandar_lista.py:44-47  def  bbox
+herramientas/psd_xv_bodas/agrandar_lista.py:50-122  def  procesar
+herramientas/psd_xv_bodas/agrandar_lista.py:125-131  def  main
+herramientas/psd_xv_bodas/agrandar_lista.py:134-135  main  __main__
+herramientas/psd_xv_bodas/agregar_detonadores.py:24-30  def  buscar
+herramientas/psd_xv_bodas/agregar_detonadores.py:33-35  def  caja
+herramientas/psd_xv_bodas/agregar_detonadores.py:38-101  def  procesar
+herramientas/psd_xv_bodas/agregar_detonadores.py:104-109  def  main
+herramientas/psd_xv_bodas/agregar_detonadores.py:112-113  main  __main__
+herramientas/psd_xv_bodas/aplicar_letrero.py:26-34  def  svg_letrero
+herramientas/psd_xv_bodas/aplicar_letrero.py:37-43  def  medidas
+herramientas/psd_xv_bodas/aplicar_letrero.py:46-102  def  procesar
+herramientas/psd_xv_bodas/aplicar_letrero.py:105-111  def  main
+herramientas/psd_xv_bodas/aplicar_letrero.py:114-115  main  __main__
+herramientas/psd_xv_bodas/chispa_icono_pulido.py:13-22  def  medir
+herramientas/psd_xv_bodas/chispa_icono_pulido.py:25-67  def  procesar
+herramientas/psd_xv_bodas/chispa_icono_pulido.py:70-75  main  __main__
+herramientas/psd_xv_bodas/completo_chispa.py:21-23  def  caja
+herramientas/psd_xv_bodas/completo_chispa.py:26-27  def  inc
+herramientas/psd_xv_bodas/completo_chispa.py:30-35  def  capa
+herramientas/psd_xv_bodas/completo_chispa.py:38-41  def  info_txt
+herramientas/psd_xv_bodas/completo_chispa.py:44-47  def  cerca  capa con ese nombre más cercana (en vertical) a la capa ref
+herramientas/psd_xv_bodas/completo_chispa.py:50-115  def  procesar
+herramientas/psd_xv_bodas/completo_chispa.py:118-123  def  main
+herramientas/psd_xv_bodas/completo_chispa.py:126-127  main  __main__
+herramientas/psd_xv_bodas/exclusivo_bodas_360_telefono.py:23-35  def  hojas  {(nombre, x, y): (id, id del contenedor de primer nivel, visible)} de las fotos de la columna derecha.
+herramientas/psd_xv_bodas/exclusivo_bodas_360_telefono.py:38-94  def  main
+herramientas/psd_xv_bodas/exclusivo_bodas_360_telefono.py:97-98  main  __main__
+herramientas/psd_xv_bodas/fondo_negro.py:20-29  def  grupos_ornamento  Grupos de opacidad ~10 % cuyo único hijo es la imagen del damasco sobre la tarjeta negra.
+herramientas/psd_xv_bodas/fondo_negro.py:32-57  def  comparar
+herramientas/psd_xv_bodas/fondo_negro.py:60-73  def  aplicar
+herramientas/psd_xv_bodas/fondo_negro.py:76-80  main  __main__
+herramientas/psd_xv_bodas/icono_chispa_nuevo.py:15-23  def  oro  rellena la máscara con degradado dorado vertical (como los otros íconos)
+herramientas/psd_xv_bodas/icono_chispa_nuevo.py:26-32  def  estrella
+herramientas/psd_xv_bodas/icono_chispa_nuevo.py:35-43  def  rayo  chorro de chispa: trapecio redondeado que se abre hacia arriba
+herramientas/psd_xv_bodas/icono_chispa_nuevo.py:46-77  def  main
+herramientas/psd_xv_bodas/icono_chispa_nuevo.py:80-81  main  __main__
+herramientas/reserva_cuenta.py:18-26  def  capa
+herramientas/reserva_cuenta.py:29-54  def  main
+herramientas/reserva_cuenta.py:57-58  main  __main__
+herramientas/reserva_pasos.py:20-28  def  caja
+herramientas/reserva_pasos.py:31-61  def  main
+herramientas/reserva_pasos.py:64-65  main  __main__
+photocraft.py:22-23  class  ErrorPhotoCraft
+photocraft.py:26-42  def  buscar_photocraft
+photocraft.py:45-236  class  Sesion
+photocraft.py:50-55  met  Sesion.__init__
+photocraft.py:57-61  met  Sesion.configurar
+photocraft.py:63-68  met  Sesion.ejecutable
+photocraft.py:71-74  met  Sesion.apagar  Cierra PhotoCraft para siempre (al salir del programa): ya no se vuelve a abrir.
+photocraft.py:76-87  met  Sesion._iniciar
+photocraft.py:89-116  met  Sesion._pedir
+photocraft.py:119-120  met  Sesion.cmd
+photocraft.py:122-133  met  Sesion.lote
+photocraft.py:136-149  met  Sesion.abrir  Abre el PSD (si no es el que ya está abierto) y devuelve su árbol de capas.
+photocraft.py:151-165  met  Sesion.preparar  Deja la instantánea «editado» = original + los cambios (solo se rehace si cambiaron).
+photocraft.py:167-178  met  Sesion.pagina  Vuelve a lo editado y recorta a la página (rect = x, y, ancho, alto). Sin rect: el documento entero.
+photocraft.py:183-193  met  Sesion.dibujar  La imagen actual como PNG (bytes), con su lado mayor = lado px (máx. 2048).
+photocraft.py:195-196  met  Sesion.vivo
+photocraft.py:198-210  met  Sesion.con_reintento  Corre trabajo(); si PhotoCraft se cerró a medias (pasa muy de vez en cuando), lo vuelve a abrir
+photocraft.py:212-224  met  Sesion.guardar  Guarda la imagen actual (jpg, png o psd según la extensión) y la mueve a destino.
+photocraft.py:226-236  met  Sesion.cerrar
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:22-22  def  ruta_fuente
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:52-68  def  medidas  Un solo tamaño de letra para las 4 páginas (el mayor que quepa en todas).
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:71-99  class  B
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:72-72  met  B.__init__
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:73-76  met  B.cmd
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:78-82  met  B.meter_en  Mete en el grupo todas las capas creadas desde la última llamada (a veces quedan fuera del grupo).
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:84-90  met  B.colocar
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:92-95  met  B.texto
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:97-99  met  B.oro
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:102-126  def  lista
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:129-146  def  boleto_svg  Boleto blanco (propuesta G): cuerpo blanco con muescas, talón, perforación dorada y código de barras. 410×160.
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:149-177  def  golden_svg  Golden ticket (propuesta 3 de referencias): puntas doradas con dientes y código de barras, centro blanco, líne
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:184-192  def  titulo  Propuesta 1 «Pulido»: título con relieve naranja oscuro + sombra; etiqueta blanca redondeada con rombo naranja
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:196-205  def  sin_limite  «∞ SIN LÍMITE DE HORAS»: ∞ dorado + texto naranja sin paréntesis (de la propuesta 1 de «Cubrimos»).
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:212-233  def  mono  Moño 4: negro con filo dorado (Higgsfield + Real-ESRGAN), con su cinta; reemplaza al moño dorado.
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:236-242  def  sello_svg  Sello dorado redondo con anillo punteado (propuesta 4 «Precio con sello»). 104×104.
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:245-253  def  rasgado_svg  Ticket rasgado (propuesta 25): papel crema con mordidas de r=9 cada 24 px arriba y abajo. 340×170.
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:256-266  def  precio  Propuesta 25 «Ticket rasgado»: INVERSIÓN, precio y «Reserva con Q600» sobre papel crema con bordes rasgados.
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:269-290  def  precio_sello  Propuesta 4 «Precio con sello»: INVERSIÓN dorado, precio blanco grande, barra dorada y sello «RESERVA CON Q600
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:293-306  def  precio_golden  Golden ticket centro blanco: fondo vector + textos editables.
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:309-322  def  precio_g  Boleto blanco G: fondo vector + textos editables (RESERVA, Q600, INVERSIÓN, precio, ADMIT ONE · VIP).
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:325-350  def  precio_anterior
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:353-398  def  main
+PROPUESTAS/PROPUESTA BODAS/construir_bodas.py:401-402  main  __main__
+PROPUESTAS/PROPUESTA BODAS/crear_bodas_fotos.py:26-31  def  render
+PROPUESTAS/PROPUESTA BODAS/crear_bodas_fotos.py:34-48  def  fotos_de  capas de foto: smart objects / píxeles visibles a la derecha (x ≥ 690 de la página), sin fondos ni el moño
+PROPUESTAS/PROPUESTA BODAS/crear_bodas_fotos.py:51-115  def  main
+PROPUESTAS/PROPUESTA BODAS/crear_bodas_fotos.py:118-119  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas cubrimos/generar_cubrimos.py:85-91  def  render
+PROPUESTAS/PROPUESTA BODAS/Propuestas cubrimos/generar_cubrimos.py:94-117  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas cubrimos/generar_cubrimos.py:120-121  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/generar_monos.py:16-27  def  recortar
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/generar_monos.py:30-39  def  nudo  centro del nudo ≈ centro horizontal; altura = fila de la banda (columna izquierda opaca).
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/generar_monos.py:42-85  def  montar
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/generar_monos.py:88-108  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/generar_monos.py:111-112  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/mono_final.py:20-30  def  celda
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/mono_final.py:33-43  def  sin_fondo
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/mono_final.py:46-52  def  banda
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/mono_final.py:55-71  def  satin_negro  satín negro con filo dorado arriba y abajo
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/mono_final.py:74-97  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas mono/mono_final.py:100-101  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:24-26  def  lienzo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:29-30  def  fin
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:33-34  def  poly
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:37-39  def  f_circulo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:42-47  def  f_roseta
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:50-55  def  f_estallido
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:58-62  def  f_poligono
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:65-65  def  f_hexagono
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:66-66  def  f_octagono
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:69-74  def  f_escudo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:77-79  def  f_rombo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:82-84  def  f_arco
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:87-89  def  f_pildora
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:92-94  def  f_chaflan
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:97-101  def  f_esquinas_concavas
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:104-107  def  f_etiqueta_hilo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:110-113  def  f_cinta
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:116-119  def  f_globo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:122-127  def  f_cartucho
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:130-138  def  f_corazon
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:141-143  def  f_polaroid
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:146-151  def  f_pelicula
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:154-157  def  f_claqueta
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:160-162  def  f_marquesina
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:165-168  def  f_disco
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:171-173  def  f_sobre
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:176-178  def  f_regalo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:181-184  def  f_corona
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:187-190  def  f_vino
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:193-196  def  f_abanico
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:199-201  def  f_doble
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:204-206  def  f_dividido
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:209-213  def  f_emblema
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:216-219  def  f_pestana
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:222-225  def  f_recibo
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:228-232  def  f_moneda
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:235-237  def  f_colgante
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:240-242  def  f_lente
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:245-249  def  f_bandera
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:273-275  def  contorno  Anillo de «ancho» px alrededor del borde interior de la máscara.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:278-330  def  extras  Detalles propios de cada forma (focos, perforaciones, hilo, moño…).
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:333-393  def  dibujar
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:396-417  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/cien_propuestas.py:420-421  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar.py:98-110  def  render
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar.py:113-138  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar.py:141-142  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar20.py:13-21  def  laurel
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar20.py:105-131  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar20.py:134-135  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_blanco.py:13-16  def  hueco  máscara con muescas reales (transparentes) arriba y abajo en x
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_blanco.py:19-30  def  boleto
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_blanco.py:92-102  def  g_talon
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_blanco.py:111-134  def  solo_g  Compara G (aplicada) con talón dorado y talón negro.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_blanco.py:137-160  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_blanco.py:163-164  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:20-31  def  contorno  Ruta SVG de un rectángulo con mordidas (semicírculos hacia adentro). izq/der: [(y, radio)], arriba/abajo: [(x,
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:34-35  def  fila
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:38-48  def  barras  código de barras: barras horizontales apiladas (vertical=True) o verticales
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:51-59  def  svg
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:85-97  def  golden
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:104-117  def  flecha
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:143-166  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/generar_ref.py:169-170  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:24-40  def  fondo_sin_precio
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:43-53  def  degradado
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:56-66  def  mordidas  Máscara del papel con mordidas semicirculares arriba/abajo (como el ticket actual).
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:69-72  def  sombra
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:75-83  def  texto_c
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:86-93  def  texto_oro
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:96-99  def  papel
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:103-112  def  v0_actual
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:115-129  def  v1_borde_dorado  Mismo ticket, con filo dorado metálico, INVERSIÓN en oro y una línea fina con rombo.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:132-148  def  v2_talon  Ticket con talón: la reserva va en un talón dorado con línea perforada, el precio más grande.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:151-163  def  v3_negro_oro  Ticket negro con filo y letras doradas: más elegante, combina con la tarjeta negra.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:166-186  def  v4_sello  Ticket actual + sello dorado redondo «RESERVA Q600» en la esquina; el precio ocupa todo el papel.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:189-209  def  v5_cinta  Ticket más limpio (solo INVERSIÓN y precio) y la reserva en una cinta dorada que lo cruza abajo.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:212-224  def  v6_naranja  Ticket actual con acento naranja de la marca: INVERSIÓN y reserva en naranja, precio negro más grande.
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:232-251  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas precio/ticket_variantes.py:254-255  main  __main__
+PROPUESTAS/PROPUESTA BODAS/Propuestas titulo/generar_titulo.py:79-85  def  render
+PROPUESTAS/PROPUESTA BODAS/Propuestas titulo/generar_titulo.py:88-111  def  main
+PROPUESTAS/PROPUESTA BODAS/Propuestas titulo/generar_titulo.py:114-115  main  __main__
+PROPUESTAS/PROPUESTA EXTRAS/hora_extra.py:27-63  def  main
+PROPUESTAS/PROPUESTA EXTRAS/hora_extra.py:66-67  main  __main__
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:33-44  def  ampliar
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:47-75  def  limpiar  Borra el texto viejo de tarjetas, cinta y pie: cada zona se rellena entera con el degradado del original
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:78-108  def  quitar_titulo  Quita el título y «en 4 pasos» del fondo (para rehacerlos como texto vectorial).
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:111-115  def  ajustar  tamaño (px de la imagen original) que no pase del ancho disponible
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:118-130  class  Hoja
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:119-119  met  Hoja.__init__
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:120-120  met  Hoja.cmd
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:122-124  met  Hoja.tapa
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:126-130  met  Hoja.texto
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:133-183  def  main
+PROPUESTAS/PROPUESTA EXTRAS/reserva.py:186-187  main  __main__
+PROPUESTAS/PROPUESTA RESOLUCION/subir_resolucion.py:20-21  def  render
+PROPUESTAS/PROPUESTA RESOLUCION/subir_resolucion.py:24-48  def  main
+PROPUESTAS/PROPUESTA RESOLUCION/subir_resolucion.py:51-52  main  __main__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/fondo.py:12-17  def  campo
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:32-34  def  icono
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:77-82  def  fit_js
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:85-89  def  t3d
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:123-126  def  marco
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:128-140  def  pagina_mismo
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:142-159  def  portada_mismo
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:169-183  def  pagina_r4
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:185-196  def  portada_r4
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:199-209  def  bokeh
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:217-230  def  pagina_r5
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:232-242  def  portada_r5
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:245-247  def  html
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:249-261  def  render
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:263-277  def  main
+PROPUESTAS/PROPUESTAS ACTIVIDADES/generar.py:279-280  main  __main__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:81-105  def  zona  Caja negra y zona de la lista (debajo de «INCLUYE:»).
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:107-137  def  centrar_titulo  Centra «INCLUYE:» en el eje de la caja (mismo texto original, solo se mueve).
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:139-143  def  poner_titulo_limpio  Título «Show de Cabezones» sin la sombra gris (limpiado con Higgsfield, ver carpeta titulo_cabezones).
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:145-170  def  quitar_sombra_cabezones  En «Show de Cabezones» la palabra «Cabezones» tiene encima la sombra de «Show de» (gris, apagada).
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:172-185  def  borrar  Quita solo las letras e íconos viejos (la caja y su degradado quedan como estaban).
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:187-247  def  lista_png
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:249-272  def  main
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Original - INCLUYE alineado/incluye.py:274-275  main  __main__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:29-40  def  sacar
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:42-54  def  iconos
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:57-65  def  zona
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:67-80  def  limpiar
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:99-101  def  destello
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:108-165  def  barra_png
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:167-184  def  main
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Precios opcion 7/aplicar_7.py:186-187  main  __main__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Propuestas precios (Higgsfield)/probar_en_pagina.py:12-26  def  recorte
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Propuestas precios (Higgsfield)/probar_en_pagina.py:28-42  def  limpiar
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Propuestas precios (Higgsfield)/probar_en_pagina.py:44-59  def  main
+PROPUESTAS/PROPUESTAS ACTIVIDADES/Propuestas precios (Higgsfield)/probar_en_pagina.py:61-62  main  __main__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:51-51  def  f
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:52-52  def  fuente
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:55-77  class  Constructor
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:56-57  met  Constructor.__init__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:59-59  met  Constructor.cmd
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:61-68  met  Constructor.colocar  Pone un archivo (SVG o PNG) como objeto inteligente en el rectángulo dado (px del PSD).
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:70-73  met  Constructor.texto
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:75-77  met  Constructor.oro
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:80-98  def  ocultar
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:101-158  def  precios
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:161-202  def  lista
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:205-238  def  construir
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:241-248  def  main
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/construir.py:251-252  main  __main__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/pc.py:8-42  class  PC
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/pc.py:9-15  met  PC.__init__
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/pc.py:17-33  met  PC.pedir
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/pc.py:35-36  met  PC.cmd
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/pc.py:38-42  met  PC.cerrar
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/prueba4.py:21-22  def  p
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/svgs.py:8-44  def  barra_fondo  Borde dorado con brillos + barra negra + línea dorada interior + reflejo.
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/svgs.py:47-51  def  crono
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/svgs.py:54-61  def  destello
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/svgs.py:64-68  def  serpentina
+PROPUESTAS/PROPUESTAS ACTIVIDADES/PSD editable/svgs.py:71-79  def  boton
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:26-27  def  f
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:30-41  def  oro  Degradado dorado vertical (como lámina metálica) del tamaño dado.
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:44-73  def  texto  Escribe texto (opcional: con espaciado entre letras, dorado y sombra). Devuelve su caja.
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:76-83  def  redondeado
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:86-96  def  fondo  Negro cálido con viñeta suave, textura sutil y marco dorado fino.
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:99-103  def  logo
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:106-108  def  foto
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:111-142  def  album_abierto  Álbum abierto visto de frente: 2 páginas crema con 2 fotos cada una, lomo y sombra.
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:145-149  def  estrella
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:152-161  def  sello
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:164-168  def  check
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:171-201  def  pagina_paquete
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:204-225  def  tarjeta
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:228-278  def  pagina_comparativa
+PROPUESTAS/PROPUESTAS ALBUM/maqueta_album.py:281-289  main  __main__
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:17-18  def  foto
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:52-55  def  grow
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:57-75  def  pegar_foto
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:77-90  def  quitar_pbf
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:92-136  def  titulo_paquete01  Reduce el título 3D dorado para que quede dentro de la caja negra (x 775-2650).
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:138-173  def  precio_por_foto  Mueve «PRECIO» a la izquierda y agrega «· Qxx por foto» en la misma línea, centrado sobre el precio.
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:175-195  def  main
+PROPUESTAS/PROPUESTAS ALBUM/Original con ajustes/ajustar.py:197-198  main  __main__
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:40-45  def  book
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:78-81  def  p1_cover
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:83-90  def  p1
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:124-126  def  p2_cover
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:128-135  def  p2
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:160-165  def  pols
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:167-171  def  p3_cover
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:173-182  def  p3
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:190-191  def  html
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:193-219  def  main
+PROPUESTAS/PROPUESTAS ALBUM/Propuestas nuevas/generar.py:221-222  main  __main__
+PROPUESTAS/PROPUESTAS ICONO PROGRAMA/generar.py:16-20  def  base
+PROPUESTAS/PROPUESTAS ICONO PROGRAMA/generar.py:22-26  def  foto  Miniatura de foto: marco dorado claro con montaña y sol.
+PROPUESTAS/PROPUESTAS ICONO PROGRAMA/generar.py:99-131  def  main
+PROPUESTAS/PROPUESTAS ICONO PROGRAMA/generar.py:133-134  main  __main__
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:12-17  def  find_font
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:20-24  def  font
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:26-31  def  glyph
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:33-37  def  text_width
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:39-50  def  text
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:52-74  def  text_arc
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:76-77  def  circ
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:87-93  def  masked  cuts_fn(color) -> svg. En color se pintan con p.on; en B/N (o si always_mask) se calan.
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:96-123  def  logo_a
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:126-144  def  logo_b
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:147-165  def  logo_c
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:168-189  def  logo_d
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:192-222  def  logo_e
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:232-255  def  build
+PROPUESTAS/PROPUESTAS LOGO/_generador.py:257-264  main  __main__
+PROPUESTAS/PROPUESTAS LOGO/_hoja.py:28-66  def  write_sheet
+rutas.py:41-49  def  _tiene_psd  ¿Es una carpeta de catálogo? (alguna sección con PSD/PSB, sin recorrer todo el árbol)
+rutas.py:52-71  def  buscar_catalogo  La carpeta del catálogo: la elegida si existe; si no (otra letra de disco, otra computadora), la busca en
+rutas.py:74-83  def  abrir  Abre una carpeta o archivo con el programa del sistema (Explorador / Finder).
+rutas.py:86-88  def  recurso
+rutas.py:95-100  def  carpeta_hd  Dónde queda «CATALOGO HD» (imágenes y PDF listos para enviar): al lado de la carpeta PROGRAMA, fuera de ella
+rutas.py:103-115  def  armar_pdfs_catalogo_hd  El instalador trae solo los JPG (así pesa la mitad); aquí se arma el PDF de cada sección con esos mismos
+rutas.py:118-131  def  copiar_catalogo_hd  La primera vez (y en cada versión nueva) copia el catálogo HD incluido a Documentos para tenerlo a mano.
+rutas.py:134-139  def  preparar_carpetas
+ui_ajustes.py:17-18  def  aplicar_tema
+ui_ajustes.py:24-38  class  Fila
+ui_ajustes.py:25-38  met  Fila.__init__
+ui_ajustes.py:41-206  class  AjustesInterface
+ui_ajustes.py:42-107  met  AjustesInterface.__init__
+ui_ajustes.py:109-111  met  AjustesInterface._texto_pc
+ui_ajustes.py:113-115  met  AjustesInterface._poner
+ui_ajustes.py:117-118  met  AjustesInterface._aviso
+ui_ajustes.py:120-126  met  AjustesInterface._carpeta_catalogo
+ui_ajustes.py:128-132  met  AjustesInterface._carpeta_salida
+ui_ajustes.py:134-141  met  AjustesInterface._photocraft
+ui_ajustes.py:143-145  met  AjustesInterface._tema
+ui_ajustes.py:147-148  met  AjustesInterface._carpeta_hd
+ui_ajustes.py:150-176  met  AjustesInterface._preparar_hd
+ui_ajustes.py:178-184  met  AjustesInterface._rehacer_miniaturas
+ui_ajustes.py:186-196  met  AjustesInterface._llenar
+ui_ajustes.py:198-206  met  AjustesInterface._excluir
+ui_catalogo.py:18-20  def  transparente
+ui_catalogo.py:23-27  def  letra
+ui_catalogo.py:33-43  def  escalada  Copia escalada (suave) de un pixmap, guardada en caché: así pasar el mouse o desplazarse no vuelve a
+ui_catalogo.py:46-61  def  dibujar_pix  Pinta un pixmap dentro de una caja redondeada (cubrir = llena la caja recortando).
+ui_catalogo.py:64-107  class  Boton  Botón redondo o píldora pintado (blanco sobre el banner, o vidrio).
+ui_catalogo.py:68-74  met  Boton.__init__
+ui_catalogo.py:76-78  met  Boton.enterEvent
+ui_catalogo.py:80-82  met  Boton.leaveEvent
+ui_catalogo.py:84-86  met  Boton.mouseReleaseEvent
+ui_catalogo.py:88-107  met  Boton.paintEvent
+ui_catalogo.py:110-162  class  Chip  Sección en píldora: la activa con el degradado coral, las demás en vidrio granate.
+ui_catalogo.py:114-119  met  Chip.__init__
+ui_catalogo.py:121-123  met  Chip.poner
+ui_catalogo.py:125-127  met  Chip.enterEvent
+ui_catalogo.py:129-131  met  Chip.leaveEvent
+ui_catalogo.py:133-135  met  Chip.mouseReleaseEvent
+ui_catalogo.py:137-162  met  Chip.paintEvent
+ui_catalogo.py:165-234  class  Heroe  Banner de la sección: degradado coral → vino, círculos decorativos, textos y tres páginas en abanico.
+ui_catalogo.py:168-180  met  Heroe.__init__
+ui_catalogo.py:182-184  met  Heroe.poner
+ui_catalogo.py:186-234  met  Heroe.paintEvent
+ui_catalogo.py:237-342  class  Miniatura  Página: imagen redondeada a sangre, degradado abajo con el nombre, anillo coral y número al elegirla.
+ui_catalogo.py:240-248  met  Miniatura.__init__
+ui_catalogo.py:250-251  met  Miniatura.actualizar
+ui_catalogo.py:253-254  met  Miniatura.enterEvent
+ui_catalogo.py:256-257  met  Miniatura.leaveEvent
+ui_catalogo.py:259-261  met  Miniatura._poner_t
+ui_catalogo.py:263-265  met  Miniatura.mouseReleaseEvent
+ui_catalogo.py:267-269  met  Miniatura.mouseDoubleClickEvent
+ui_catalogo.py:271-280  met  Miniatura.contextMenuEvent
+ui_catalogo.py:282-342  met  Miniatura.paintEvent
+ui_catalogo.py:345-362  class  Encabezado  Título de sección con «Ver todo ›» a la derecha.
+ui_catalogo.py:349-362  met  Encabezado.__init__
+ui_catalogo.py:365-401  class  Anillo  Anillo de la sección «Tu envío»: cuántas páginas van, con el degradado de la marca.
+ui_catalogo.py:368-371  met  Anillo.__init__
+ui_catalogo.py:373-375  met  Anillo.poner
+ui_catalogo.py:377-401  met  Anillo.paintEvent
+ui_catalogo.py:404-439  class  FilaEnvio  Una página elegida en el panel: miniatura, nombre y ✕.
+ui_catalogo.py:407-422  met  FilaEnvio.__init__
+ui_catalogo.py:424-439  met  FilaEnvio.paintEvent
+ui_catalogo.py:442-503  class  PanelEnvio  Columna derecha «Tu envío»: anillo, lista de páginas elegidas y el botón para enviar.
+ui_catalogo.py:445-489  met  PanelEnvio.__init__
+ui_catalogo.py:491-503  met  PanelEnvio.refrescar
+ui_catalogo.py:506-585  class  VistaGrande  La página en grande, con flechas para pasar por las páginas del PSD.
+ui_catalogo.py:509-541  met  VistaGrande.__init__
+ui_catalogo.py:543-544  met  VistaGrande.pid
+ui_catalogo.py:546-548  met  VistaGrande.mover
+ui_catalogo.py:550-556  met  VistaGrande.keyPressEvent
+ui_catalogo.py:558-560  met  VistaGrande._alternar
+ui_catalogo.py:562-564  met  VistaGrande._editar
+ui_catalogo.py:566-570  met  VistaGrande.mostrar
+ui_catalogo.py:572-574  met  VistaGrande.resizeEvent
+ui_catalogo.py:576-585  met  VistaGrande._pintar
+ui_catalogo.py:588-771  class  CatalogoInterface
+ui_catalogo.py:589-654  met  CatalogoInterface.__init__
+ui_catalogo.py:657-675  met  CatalogoInterface._rehacer_secciones
+ui_catalogo.py:677-716  met  CatalogoInterface.mostrar
+ui_catalogo.py:718-720  met  CatalogoInterface._paginas_seccion
+ui_catalogo.py:722-731  met  CatalogoInterface._poner_heroe
+ui_catalogo.py:733-738  met  CatalogoInterface._elegir_todas
+ui_catalogo.py:740-743  met  CatalogoInterface._ver_primera
+ui_catalogo.py:745-751  met  CatalogoInterface._filtrar
+ui_catalogo.py:753-756  met  CatalogoInterface._progreso
+ui_catalogo.py:758-767  met  CatalogoInterface._mini_lista
+ui_catalogo.py:769-771  met  CatalogoInterface._seleccion
+ui_editor.py:27-44  def  ajustar_foto  Recorta la foto al mismo formato que el hueco (tipo «cubrir») y la guarda en la carpeta de imágenes.
+ui_editor.py:47-164  class  FilaCapa
+ui_editor.py:48-92  met  FilaCapa.__init__
+ui_editor.py:94-95  met  FilaCapa.visible
+ui_editor.py:97-107  met  FilaCapa.refrescar
+ui_editor.py:109-111  met  FilaCapa._alto_texto
+ui_editor.py:113-123  met  FilaCapa._texto_cambio
+ui_editor.py:125-132  met  FilaCapa._alternar_visible
+ui_editor.py:134-150  met  FilaCapa._cambiar_foto
+ui_editor.py:152-155  met  FilaCapa._foto_original
+ui_editor.py:157-164  met  FilaCapa.coincide
+ui_editor.py:167-576  class  EditorInterface
+ui_editor.py:168-284  met  EditorInterface.__init__
+ui_editor.py:287-290  met  EditorInterface.aviso
+ui_editor.py:292-300  met  EditorInterface._botones
+ui_editor.py:302-303  met  EditorInterface.hay_cambios
+ui_editor.py:306-318  met  EditorInterface._llenar_docs
+ui_editor.py:320-323  met  EditorInterface._doc_elegido
+ui_editor.py:325-332  met  EditorInterface._pag_elegida
+ui_editor.py:334-346  met  EditorInterface.preguntar_guardar  True si se puede seguir (guardó o descartó); False si el usuario canceló.
+ui_editor.py:348-376  met  EditorInterface.abrir
+ui_editor.py:378-395  met  EditorInterface._abierto
+ui_editor.py:397-403  met  EditorInterface._fallo_abrir
+ui_editor.py:406-413  met  EditorInterface._limpiar_capas
+ui_editor.py:415-426  met  EditorInterface._armar_capas
+ui_editor.py:428-439  met  EditorInterface._filtrar
+ui_editor.py:441-443  met  EditorInterface.cambio
+ui_editor.py:446-448  met  EditorInterface._ocupado
+ui_editor.py:450-470  met  EditorInterface._pedir_vista
+ui_editor.py:472-479  met  EditorInterface._vista_lista
+ui_editor.py:481-485  met  EditorInterface._vista_fallo
+ui_editor.py:487-489  met  EditorInterface.resizeEvent
+ui_editor.py:491-498  met  EditorInterface._pintar
+ui_editor.py:500-501  met  EditorInterface._mini_lista
+ui_editor.py:504-511  met  EditorInterface.guardar
+ui_editor.py:513-517  met  EditorInterface._descartar
+ui_editor.py:519-530  met  EditorInterface._volver_original
+ui_editor.py:532-551  met  EditorInterface._trabajo_guardar
+ui_editor.py:553-562  met  EditorInterface._exportar_pagina
+ui_editor.py:564-576  met  EditorInterface._guardar_psd
+ui_envio.py:23-102  class  Delegado  Cada página de la lista como tarjeta: número de orden, miniatura, nombre, sección y tamaño final.
+ui_envio.py:26-28  met  Delegado.__init__
+ui_envio.py:30-31  met  Delegado.sizeHint
+ui_envio.py:33-102  met  Delegado.paint
+ui_envio.py:105-387  class  EnvioInterface
+ui_envio.py:106-241  met  EnvioInterface.__init__
+ui_envio.py:243-250  met  EnvioInterface._opciones
+ui_envio.py:259-263  met  EnvioInterface._poner_nivel
+ui_envio.py:265-275  met  EnvioInterface._ayuda_nivel
+ui_envio.py:277-279  met  EnvioInterface._habilitar
+ui_envio.py:281-286  met  EnvioInterface._cambiar_carpeta
+ui_envio.py:289-301  met  EnvioInterface._llenar
+ui_envio.py:303-308  met  EnvioInterface._reordenado
+ui_envio.py:310-313  met  EnvioInterface._quitar
+ui_envio.py:316-338  met  EnvioInterface._generar
+ui_envio.py:340-356  met  EnvioInterface._terminado
+ui_envio.py:358-363  met  EnvioInterface._fallo
+ui_envio.py:365-367  met  EnvioInterface._archivos
+ui_envio.py:369-377  met  EnvioInterface._copiar
+ui_envio.py:380-387  met  EnvioInterface._abrir

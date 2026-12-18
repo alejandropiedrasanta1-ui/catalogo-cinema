@@ -4,7 +4,7 @@ import os, sys, time
 from pathlib import Path
 PROG = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROG))
-import config, catalogo, photocraft, envio
+import config, catalogo, photocraft, envio, rutas
 
 cfg = config.cargar()
 raiz = cfg["carpeta_catalogo"]
@@ -32,7 +32,7 @@ try:
         if time.time() - ultimo[0] > 20 or h >= t:
             ultimo[0] = time.time()
             print(f"{h}/{t} {txt}", flush=True)
-    destino = os.path.join(raiz, "CATALOGO HD")
+    destino = str(rutas.carpeta_hd(raiz))   # …\CATAGOLO COMPLETO\CATALOGO HD (fuera de PROGRAMA)
     envio.catalogo_hd(sesion, indice, ed, docs, secciones, destino, nivel, 80, avisar)   # liviano (igual que el programa)
     print("ok", destino, f"{(time.time() - t0) / 60:.1f} min", flush=True)
 finally:

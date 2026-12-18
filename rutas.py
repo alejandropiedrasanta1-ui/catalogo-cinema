@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 APP = "Catalogo Cinema Productions"
-VERSION = "1.2.5"
+VERSION = "1.2.9"
 ES_WINDOWS = sys.platform.startswith("win")
 ES_MAC = sys.platform == "darwin"
 CONGELADO = getattr(sys, "frozen", False)
@@ -38,6 +38,39 @@ else:
     CATALOGO_POR_DEFECTO = Path(r"E:\CINEMA PRODUCTIONS\CATAGOLO COMPLETO\PROGRAMA\CATALOGO")
 
 
+def _tiene_psd(carpeta):
+    """¿Es una carpeta de catálogo? (alguna sección con PSD/PSB, sin recorrer todo el árbol)"""
+    try:
+        for sec in carpeta.iterdir():
+            if sec.is_dir() and next((f for f in sec.rglob("*.ps[db]")), None):
+                return True
+    except OSError:
+        pass
+    return False
+
+
+def buscar_catalogo(preferida=None):
+    """La carpeta del catálogo: la elegida si existe; si no (otra letra de disco, otra computadora), la busca en
+    los lugares de siempre: junto al programa, «…\\CINEMA PRODUCTIONS\\CATAGOLO COMPLETO\\PROGRAMA\\CATALOGO» en
+    cualquier disco, o Documentos. Devuelve None si no hay ninguna."""
+    candidatas = [Path(preferida)] if preferida else []
+    candidatas += [CARPETA_APP / "CATALOGO", CATALOGO_POR_DEFECTO]
+    if ES_WINDOWS:
+        import string
+        sufijo = Path("CINEMA PRODUCTIONS") / "CATAGOLO COMPLETO" / "PROGRAMA" / "CATALOGO"
+        candidatas += [Path(f"{letra}:\\") / sufijo for letra in string.ascii_uppercase
+                       if os.path.exists(f"{letra}:\\")]
+    candidatas.append(Path.home() / "Documents" / APP / "CATALOGO")
+    vistas = set()
+    for c in candidatas:
+        if str(c).lower() in vistas:
+            continue
+        vistas.add(str(c).lower())
+        if c.is_dir() and (c == candidatas[0] or _tiene_psd(c)):
+            return c
+    return None
+
+
 def abrir(ruta):
     """Abre una carpeta o archivo con el programa del sistema (Explorador / Finder)."""
     import subprocess
@@ -57,6 +90,14 @@ def recurso(relativa):
 
 CATALOGO_HD_INCLUIDO = RECURSOS / "CATALOGO HD"          # JPG + PDF de cada sección que trae el instalador
 CATALOGO_HD_DOCUMENTOS = Path.home() / "Documents" / APP / "CATALOGO HD"
+
+
+def carpeta_hd(carpeta_catalogo=None):
+    """Dónde queda «CATALOGO HD» (imágenes y PDF listos para enviar): al lado de la carpeta PROGRAMA, fuera de ella
+    (…\\CATAGOLO COMPLETO\\CATALOGO HD). En Mac instalado: Documentos/Catalogo Cinema Productions/CATALOGO HD."""
+    cat = Path(carpeta_catalogo or CATALOGO_POR_DEFECTO)
+    base = cat.parent.parent if cat.parent.name.upper() == "PROGRAMA" else cat.parent
+    return base / "CATALOGO HD"
 
 
 def armar_pdfs_catalogo_hd(carpeta):

@@ -38,6 +38,11 @@ def cargar():
     if not cfg.get("hd"):   # versión 1.1: más calidad por defecto
         cfg["calidad_jpg"] = max(int(cfg.get("calidad_jpg", 95)), 95)
         cfg["hd"] = True
+    from pathlib import Path
+    if not Path(cfg["carpeta_catalogo"]).is_dir():   # otra letra de disco u otra computadora: se busca sola
+        hallada = rutas.buscar_catalogo()
+        if hallada:
+            cfg["carpeta_catalogo"] = str(hallada)
     return cfg
 
 
@@ -49,8 +54,17 @@ class Ediciones:
     """Por PSD: {"textos": {id: texto}, "visibles": {id: bool}, "imagenes": {id: ruta}, "nombres": {id: nombre}}.
     No se toca el PSD original: los cambios se aplican al dibujar las miniaturas y al exportar."""
 
-    def __init__(self):
-        self.datos = _leer(rutas.EDICIONES, {})
+    ARCHIVO = "ediciones.json"
+
+    def __init__(self, carpeta_catalogo=None):
+        """Se guardan JUNTO AL CATÁLOGO (<carpeta del catálogo>/ediciones.json: viajan con los PSD a otra
+        computadora) y con copia en los datos del programa. Se lee la más nueva de las dos."""
+        from pathlib import Path
+        cat = Path(carpeta_catalogo or cargar()["carpeta_catalogo"])
+        self.rutas = ([cat / self.ARCHIVO] if cat.is_dir() else []) + [rutas.EDICIONES]
+        existentes = [r for r in self.rutas if r.exists()]
+        nueva = max(existentes, key=lambda r: r.stat().st_mtime) if existentes else None
+        self.datos = _leer(nueva, {}) if nueva else {}
 
     def de(self, rel):
         ed = self.datos.get(rel) or {}
@@ -61,7 +75,18 @@ class Ediciones:
             self.datos.pop(rel, None)
         else:
             self.datos[rel] = ed
-        _escribir(rutas.EDICIONES, self.datos)
+        self.guardar()
+
+    def guardar(self):
+        escrito = False
+        for r in self.rutas:
+            try:
+                _escribir(r, self.datos)
+                escrito = True
+            except OSError:
+                pass                     # catálogo de solo lectura: queda la copia del programa
+        if not escrito:
+            raise OSError("No se pudieron guardar las ediciones")
 
     def firma(self, rel):
         return firma(self.de(rel))

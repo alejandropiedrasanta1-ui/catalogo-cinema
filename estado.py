@@ -2,6 +2,7 @@
 Trabajador (un hilo que hace todo lo de PhotoCraft, en orden, sin congelar la ventana)."""
 import threading
 import traceback
+from pathlib import Path
 
 from PySide6.QtCore import QObject, QSize, QThread, Signal
 from PySide6.QtGui import QImageReader, QPixmap
@@ -89,7 +90,7 @@ class Estado(QObject):
     def __init__(self, cfg):
         super().__init__()
         self.cfg = cfg
-        self.ediciones = config.Ediciones()
+        self.ediciones = config.Ediciones(cfg["carpeta_catalogo"])
         self.indice = catalogo.Indice()
         self.sesion = photocraft.Sesion()
         self.secciones = {}
@@ -123,6 +124,8 @@ class Estado(QObject):
 
     # ---- catálogo ----
     def recargar(self):
+        if self.ediciones.rutas[0].parent != Path(self.cfg["carpeta_catalogo"]):   # se eligió otra carpeta
+            self.ediciones = config.Ediciones(self.cfg["carpeta_catalogo"])
         self.secciones = catalogo.escanear(self.cfg["carpeta_catalogo"])
         self.docs = {d.rel: d for ds in self.secciones.values() for d in ds}
         self.seleccion = [s for s in self.seleccion if s[0] in self.docs]

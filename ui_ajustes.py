@@ -145,7 +145,7 @@ class AjustesInterface(QWidget):
         aplicar_tema(nombre)
 
     def _carpeta_hd(self):
-        return os.path.join(self.estado.cfg["carpeta_catalogo"], "CATALOGO HD")
+        return str(rutas.carpeta_hd(self.estado.cfg["carpeta_catalogo"]))   # fuera de PROGRAMA
 
     def _preparar_hd(self):
         e = self.estado

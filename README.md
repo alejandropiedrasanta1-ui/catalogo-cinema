@@ -15,7 +15,7 @@ Programa de escritorio (mismo estilo que *Comprobantes*: PySide6 + Fluent-Widget
 **Real-ESRGAN** (IA, `recursos\realesrgan`, corre en la tarjeta de video, sin internet) la amplía: Alta ≥4400 px,
 Máxima ≥6600 px. Lo ampliado queda en caché (`%APPDATA%\...\hd`), así que reenviar es instantáneo. JPG al 95 con
 color completo (4:4:4) y PDF sin recomprimir. *Ajustes › Pulir todo* lo hace con todo el catálogo y deja
-`CATALOGO HD\<sección>\` (JPG + PDF por sección). No se usa el «Tamaño de imagen» de PhotoCraft: deforma
+`CATAGOLO COMPLETO\CATALOGO HD\<sección>\` (JPG + PDF por sección), fuera de la carpeta PROGRAMA. No se usa el «Tamaño de imagen» de PhotoCraft: deforma
 varios diseños. Los PSD con páginas en grupos «pagina 1, 2…» se separan en páginas.
 
 Motor: **PhotoCraft (ArtCraft)** — `photocraft-cli serve` abre los PSD, aplica los cambios, recorta cada
