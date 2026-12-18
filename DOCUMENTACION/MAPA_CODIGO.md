@@ -1,6 +1,6 @@
 # MAPA DEL CÓDIGO — Catálogo Cinema 1.2.9
 
-Generado por `DOCUMENTACION/generar_mapa.py` el 2026-12-17 18:50 (81 archivos). Rutas desde `PROGRAMA/`. Si cambiaste código: `python DOCUMENTACION/generar_mapa.py --si-cambio` (solo relee lo que cambió).
+Generado por `DOCUMENTACION/generar_mapa.py` el 2026-12-17 19:54 (83 archivos). Rutas desde `PROGRAMA/`. Si cambiaste código: `python DOCUMENTACION/generar_mapa.py --si-cambio` (solo relee lo que cambió).
 
 **Cómo usarlo (ahorra tokens):** no leas archivos enteros ni recorras carpetas. Ubica aquí el archivo, o Grep el nombre en `DOCUMENTACION/MAPA_SIMBOLOS.txt` (`archivo:inicio-fin  tipo  nombre  resumen`) y lee solo ese rango con Read.
 
@@ -36,7 +36,7 @@ Generado por `DOCUMENTACION/generar_mapa.py` el 2026-12-17 18:50 (81 archivos). 
 - `app.py` (130 l.) Ventana principal: barra lateral (Catálogo, Editor, Enviar, Ajustes) con el mismo estilo que Comprobantes. · _Marca, Ventana, main
 - `catalogo.py` (215 l.) El catálogo: secciones (carpetas de primer nivel), documentos PSD y sus páginas (mesas de trabajo), · Doc, escanear, _orden_natural, paginas_de, capas_de_pagina, _clave_archivo, _carpeta_mini, Indice
 - `catalogo_cinema.py` (88 l.) Catálogo · Cinema Productions — punto de entrada. · _verificar, _captura
-- `config.py` (130 l.) Ajustes del usuario (config.json) y ediciones guardadas de cada PSD (ediciones.json). · _leer, _escribir, cargar, guardar, Ediciones, vacia, firma, reemplazos, pasos
+- `config.py` (179 l.) Ajustes del usuario (config.json) y ediciones guardadas de cada PSD (ediciones.json). · _leer, _escribir, cargar, guardar, Ediciones, vacia, firma, reemplazos, ajustar_ids, pasos
 
 ### DOCUMENTACION
 - `DOCUMENTACION/generar_mapa.py` (132 l.) Mapa del código de Catálogo Cinema (para que Claude no relea todo). · lineas_fin, primera, analizar, archivos, main
@@ -68,7 +68,9 @@ Generado por `DOCUMENTACION/generar_mapa.py` el 2026-12-17 18:50 (81 archivos). 
 - `herramientas/alinear_servicios.py` (67 l.) Servicios de AUDIOVISUALES (Cafetería, Hoteles, Restaurante, Salón de belleza): misma plantilla, mismas posici · procesar
 - `herramientas/auditar_editable.py` (112 l.) ¿Se puede editar todo el catálogo con el programa? Revisa cada página de cada PSD (no cambia nada): · visible, capas_visibles, main
 - `herramientas/compilar_hd.py` (40 l.) Compila «CATALOGO HD» igual que el botón «Pulir todo el catálogo» del programa, pero sin abrir la ventana.
-- `herramientas/corregir_textos.py` (157 l.) Correcciones de ortografía seguras para TODOS los PSD del catálogo (revisión del 20-11-2026). · _caso, corregir, _caja, _diferencia, _render, main
+- `herramientas/corregir_textos.py` (161 l.) Correcciones de ortografía seguras para TODOS los PSD del catálogo (revisión del 20-11-2026). · _caso, corregir, _caja, _diferencia, _render, main
+- `herramientas/fondos_medida.py` (54 l.) ACTIVIDADES · Fondos: la medida «2.20mts x 2.20mts» se corrigió (ediciones) a «2.20 m x 2.20 m», que es más co · main
+- `herramientas/fondos_tilde.py` (79 l.) ACTIVIDADES · Fondos: el título dorado 3D dice «Diseño a eleccion» (es un objeto inteligente vectorial, no tex · main
 - `herramientas/medir_alineacion.py` (99 l.) Alineación y simetría del catálogo (solo mide, no cambia nada). · medir, informe
 - `herramientas/portafolio_ortografia.py` (89 l.) Portafolio de video (AUDIOVISUALES): faltas de ortografía corregidas DIRECTO en el PSD (siguen siendo texto ed · bounds, main
 - `herramientas/preparar_hd_instalador.py` (42 l.) Copia liviana del catálogo HD para el instalador: solo las páginas en JPG (calidad 85, color completo 4:4:4, · main

@@ -161,13 +161,13 @@ def exportar(sesion, indice, ediciones, docs, items, destino, cliente, pdf=True,
     for rel in dict.fromkeys(rel for rel, _ in items):   # cada PSD se abre una sola vez (y solo si hace falta)
         doc = docs[rel]
         ed = ediciones.de(rel)
-        pasos, firma = config.pasos(ed), config.firma(ed)
+        pasos, firma = (lambda info, ed=ed: config.pasos(ed, info)), config.firma(ed)
         paginas = indice.paginas(rel)
         ppi = indice.de(rel).get("ppi") or 144
 
-        def abrir(doc=doc, pasos=pasos, firma=firma):
-            sesion.abrir(doc.ruta)
-            sesion.preparar(pasos, firma)
+        def abrir(doc=doc, ed=ed, firma=firma):
+            info = sesion.abrir(doc.ruta)
+            sesion.preparar(config.pasos(ed, info), firma)
 
         for i, (r, pid) in enumerate(items):
             if r != rel:
@@ -246,11 +246,11 @@ def preparar_hd(sesion, indice, ediciones, docs, items, nivel="alta", avisar=Non
     for n, rel in enumerate(dict.fromkeys(r for r, _ in pendientes)):
         doc = docs[rel]
         ed = ediciones.de(rel)
-        pasos, firma = config.pasos(ed), config.firma(ed)
+        pasos, firma = (lambda info, ed=ed: config.pasos(ed, info)), config.firma(ed)
 
-        def abrir(doc=doc, pasos=pasos, firma=firma):
-            sesion.abrir(doc.ruta)
-            sesion.preparar(pasos, firma)
+        def abrir(doc=doc, ed=ed, firma=firma):
+            info = sesion.abrir(doc.ruta)
+            sesion.preparar(config.pasos(ed, info), firma)
         for r, pid in pendientes:
             if r != rel:
                 continue

@@ -205,8 +205,8 @@ class Sesion:
                 raise   # fue un error del comando, no un cierre: reintentar no ayuda
             self.cerrar()
             time.sleep(2)   # deja que Windows libere la memoria del PhotoCraft que se cerró
-            self.abrir(psd)
-            self.preparar(pasos, firma)
+            info = self.abrir(psd)
+            self.preparar(pasos(info) if callable(pasos) else pasos, firma)   # pasos(info): config.pasos(ed, info)
             return trabajo()
 
     def guardar(self, destino, calidad=92):

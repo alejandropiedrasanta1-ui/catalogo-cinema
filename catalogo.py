@@ -158,7 +158,7 @@ class Indice:
         try:
             info = sesion.abrir(doc.ruta)
             paginas = paginas_de(info)
-            pasos = config.pasos(ed)
+            pasos = config.pasos(ed, info)
             sesion.preparar(pasos, firma)
             carpeta = _carpeta_mini(doc.rel)
             carpeta.mkdir(parents=True, exist_ok=True)

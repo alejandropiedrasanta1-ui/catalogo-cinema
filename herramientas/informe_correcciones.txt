@@ -1,20 +1,48 @@
 CORRECCIONES APLICADAS
+ACTIVIDADES/VERSION 3/PSD/Catalogo_audio_guest.psd · Página 1 · capa 372 (Poppins)
+   - 'Entrega de audios en LINK\npersonalizada'
+   + 'Entrega de audios en link\npersonalizado'
+   ✓ segura (dif 0.05)
 ACTIVIDADES/VERSION 3/PSD/Catalogo_audio_guest.psd · Página 1 · capa 334 (Poppins)
    - ' 1 hora'
    + '1 hora'
    ✓ segura (dif 0.00)
+ACTIVIDADES/VERSION 3/PSD/Catalogo_audio_guest.psd · Página 1 · capa 223 (Poppins)
+   - 'INCLUYE:\n\nDiseño clásico\n\nRótulo para indicar el \nfuncionamiento \n\nGrabación de alta calidad\n\nFácil de usar\x03\x03Escoge tu tiempo\n\nEntrega de audios en LINK\npersonalizada.\n\n\n\n'
+   + 'INCLUYE:\n\nDiseño clásico\n\nRótulo para indicar el \nfuncionamiento \n\nGrabación de alta calidad\n\nFácil de usar\x03\x03Escoge tu tiempo\n\nEntrega de audios en link\npersonalizado.\n\n\n\n'
+   ✓ segura (dif 0.00)
+ACTIVIDADES/VERSION 3/PSD/Catalogo_cabina 360.psd · Página 1 · capa 341 (Poppins)
+   - 'Videos en Slow motion'
+   + 'Videos en slow motion'
+   ✓ segura (dif 0.07)
 ACTIVIDADES/VERSION 3/PSD/Catalogo_cabina 360.psd · Página 1 · capa 311 (Poppins)
    - ' 1 hora'
    + '1 hora'
    ✓ segura (dif 0.00)
 ACTIVIDADES/VERSION 3/PSD/Catalogo_cabina 360.psd · Página 1 · capa 215 (Poppins)
    - 'INCLUYE:\n\nVideos en Slow motion \n\nDescarga inmediata\ncon codigo QR\n\nMúsica y efectos \n\nVideos divertidos\n\nÁlbum digital\n\nAlfombra roja\n'
-   + 'INCLUYE:\n\nVideos en Slow motion \n\nDescarga inmediata\ncon código QR\n\nMúsica y efectos \n\nVideos divertidos\n\nÁlbum digital\n\nAlfombra roja\n'
+   + 'INCLUYE:\n\nVideos en slow motion \n\nDescarga inmediata\ncon código QR\n\nMúsica y efectos \n\nVideos divertidos\n\nÁlbum digital\n\nAlfombra roja\n'
    ✓ segura (dif 0.00)
+ACTIVIDADES/VERSION 3/PSD/Catalogo_espejo magico.psd · Página 1 · capa 367 (Poppins)
+   - 'Alfombra y Guardafilas'
+   + 'Alfombra y guardafilas'
+   ✓ segura (dif 0.06)
+ACTIVIDADES/VERSION 3/PSD/Catalogo_espejo magico.psd · Página 1 · capa 355 (Poppins)
+   - 'Props y Animaciones'
+   + 'Props y animaciones'
+   ✓ segura (dif 0.06)
 ACTIVIDADES/VERSION 3/PSD/Catalogo_espejo magico.psd · Página 1 · capa 332 (Poppins)
    - ' 3 horas'
    + '3 horas'
    ✓ segura (dif 0.00)
+ACTIVIDADES/VERSION 3/PSD/Catalogo_espejo magico.psd · Página 1 · capa 215 (Poppins)
+   - 'INCLUYE:\n\nEscoge tu tiempo\n1-2-3 horas\n\nDiseño de plantilla \npersonalizada.\n\nProps y Animaciones.\n\nPersonal capacitado.\n\nImpresiones ilimitadas.\n\nAlfombra y Guardafilas.\n\nÁlbum virtual.\n\n\n\n\n\n'
+   + 'INCLUYE:\n\nEscoge tu tiempo\n1-2-3 horas\n\nDiseño de plantilla \npersonalizada.\n\nProps y animaciones.\n\nPersonal capacitado.\n\nImpresiones ilimitadas.\n\nAlfombra y guardafilas.\n\nÁlbum virtual.\n\n\n\n\n\n'
+   ✓ segura (dif 0.00)
+ACTIVIDADES/VERSION 3/PSD/Catalogo_fondos.psd · Página 1 · capa 217 (Poppins)
+   - '2.20mts x 2.20mts'
+   + '2.20 m x 2.20 m'
+   ✓ segura (dif 0.71)
 ACTIVIDADES/VERSION 3/PSD/Catalogo_show de cabezones.psd · Página 1 · capa 215 (Poppins)
    - 'INCLUYE:\n\n1 personaje de\ncabezones gigantes.\n\nDinamicas y animacion \nen el evento.\n\nInteracción divertida \ncon invitados.\n\nFotos y videos \ninolvidables.\n\n\n\n'
    + 'INCLUYE:\n\n1 personaje de\ncabezones gigantes.\n\nDinámicas y animación \nen el evento.\n\nInteracción divertida \ncon invitados.\n\nFotos y videos \ninolvidables.\n\n\n\n'
@@ -192,7 +220,7 @@ AUDIOVISUALES/PSD/SERVICIOS/CAFETERIA.psd · Página 1 · capa 31 (Bebas Neue)
 AUDIOVISUALES/PSD/SERVICIOS/CAFETERIA.psd · Página 1 · capa 24 (Garet)
    - 'CAFETERIA'
    + 'CAFETERÍA'
-   ✗ PhotoCraft no la redibuja igual (dif 71.7): corregir en Photoshop
+   ✗ PhotoCraft no la redibuja igual (dif 72.0): corregir en Photoshop
 AUDIOVISUALES/PSD/SERVICIOS/hoteles.psd · Página 1 · capa 21 (Bebas Neue)
    - ' ¡agenda tu cita con nosotros!'
    + '¡Agenda tu cita con nosotros!'
@@ -204,4 +232,4 @@ AUDIOVISUALES/PSD/SERVICIOS/RESTAURANTE.psd · Página 1 · capa 25 (Bebas Neue)
 AUDIOVISUALES/PSD/SERVICIOS/salon de belleza.psd · Página 1 · capa 17 (Bebas Neue)
    - ' ¡agenda tu cita con nosotros!'
    + '¡Agenda tu cita con nosotros!'
-   ✗ PhotoCraft no la redibuja igual (dif 58.8): corregir en Photoshop
+   ✗ PhotoCraft no la redibuja igual (dif 58.6): corregir en Photoshop

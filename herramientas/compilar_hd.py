@@ -9,7 +9,7 @@ import config, catalogo, photocraft, envio, rutas
 cfg = config.cargar()
 raiz = cfg["carpeta_catalogo"]
 excluir = set(cfg.get("excluir") or [])
-ed = config.Ediciones()
+ed = config.Ediciones(raiz)          # la del catálogo y la de AppData (la más nueva)
 indice = catalogo.Indice()
 sesion = photocraft.Sesion()
 sesion.configurar(cfg.get("photocraft_cli") or "", [raiz])

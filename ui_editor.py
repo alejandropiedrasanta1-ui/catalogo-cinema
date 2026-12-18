@@ -461,8 +461,8 @@ class EditorInterface(QWidget):
         ses = self.estado.sesion
 
         def trabajo():
-            ses.abrir(ruta)
-            ses.preparar(config.pasos(ed), config.firma(ed))
+            info = ses.abrir(ruta)
+            ses.preparar(config.pasos(ed, info), config.firma(ed))
             ses.pagina(pag["rect"], pag.get("visibles"))
             return ses.dibujar(LADO_VISTA)
         self._ocupado(True, "Dibujando…")
@@ -539,8 +539,8 @@ class EditorInterface(QWidget):
         ppi = self.info.get("resolution") or 144
 
         def trabajo():
-            ses.abrir(ruta)
-            ses.preparar(config.pasos(ed), config.firma(ed))
+            info = ses.abrir(ruta)
+            ses.preparar(config.pasos(ed, info), config.firma(ed))
             if recortar:   # página: en alta calidad (textos re-dibujados si es chica)
                 return envio.guardar_pagina(ses, rect, destino, nivel, calidad, ppi, vis)[0]
             ses.pagina(None)

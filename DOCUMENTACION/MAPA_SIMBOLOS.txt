@@ -47,7 +47,8 @@ config.py:91-92  met  Ediciones.firma
 config.py:95-96  def  vacia
 config.py:99-103  def  firma
 config.py:106-112  def  reemplazos  Cambios mínimos de antes → despues como [{start, end, text}], del final al principio (así los índices
-config.py:115-129  def  pasos  Los cambios como pasos de PhotoCraft: primero fotos, luego textos y capas visibles.
+config.py:115-158  def  ajustar_ids  Las ediciones se guardan por número de capa, y ese número cambia si el PSD se vuelve a guardar con capas
+config.py:161-178  def  pasos  Los cambios como pasos de PhotoCraft: primero fotos, luego textos y capas visibles.
 DOCUMENTACION/generar_mapa.py:48-49  def  lineas_fin
 DOCUMENTACION/generar_mapa.py:52-53  def  primera
 DOCUMENTACION/generar_mapa.py:56-78  def  analizar
@@ -157,12 +158,16 @@ herramientas/auditar_editable.py:26-40  def  capas_visibles  [(capa)] visibles d
 herramientas/auditar_editable.py:43-107  def  main
 herramientas/auditar_editable.py:110-111  main  __main__
 herramientas/corregir_textos.py:41-46  def  _caso
-herramientas/corregir_textos.py:49-61  def  corregir
-herramientas/corregir_textos.py:64-73  def  _caja
-herramientas/corregir_textos.py:76-81  def  _diferencia
-herramientas/corregir_textos.py:84-102  def  _render
-herramientas/corregir_textos.py:105-152  def  main
-herramientas/corregir_textos.py:155-156  main  __main__
+herramientas/corregir_textos.py:49-65  def  corregir
+herramientas/corregir_textos.py:68-77  def  _caja
+herramientas/corregir_textos.py:80-85  def  _diferencia
+herramientas/corregir_textos.py:88-106  def  _render
+herramientas/corregir_textos.py:109-156  def  main
+herramientas/corregir_textos.py:159-160  main  __main__
+herramientas/fondos_medida.py:23-49  def  main
+herramientas/fondos_medida.py:52-53  main  __main__
+herramientas/fondos_tilde.py:24-74  def  main
+herramientas/fondos_tilde.py:77-78  main  __main__
 herramientas/medir_alineacion.py:25-53  def  medir
 herramientas/medir_alineacion.py:56-92  def  informe
 herramientas/medir_alineacion.py:95-98  main  __main__

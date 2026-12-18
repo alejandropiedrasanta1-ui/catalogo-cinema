@@ -58,6 +58,10 @@ def corregir(texto):
     t = re.sub(r"(^|\n) (?=[A-Za-zÁÉÍÓÚÑáéíóúñ¡\d])", r"\1", t)                 # UN espacio suelto al inicio
     t = t.replace("proyectos.incluyendo", "proyectos, incluyendo")
     t = re.sub(r"^¡agenda", "¡Agenda", t)
+    t = t.replace("en LINK\npersonalizada", "en link\npersonalizado")                 # el link (masculino)
+    t = t.replace("Slow motion", "slow motion").replace("Props y Animaciones", "Props y animaciones")
+    t = t.replace("Alfombra y Guardafilas", "Alfombra y guardafilas")
+    t = re.sub(r"(\d)mts\b", r"\1 m", t)                                               # 2.20mts → 2.20 m
     return t
 
 
@@ -105,7 +109,7 @@ def _render(ses, pag, pasos_extra=()):
 def main(aplicar):
     cfg = config.cargar()
     secs = catalogo.escanear(cfg["carpeta_catalogo"])
-    eds = config.Ediciones()
+    eds = config.Ediciones(cfg["carpeta_catalogo"])   # se guarda junto al catálogo y en AppData
     ses = photocraft.Sesion()
     ses.configurar(cfg.get("photocraft_cli") or "", [cfg["carpeta_catalogo"]])
     ok, rechazadas = [], []

@@ -112,8 +112,57 @@ def reemplazos(antes, despues):
             if tag != "equal"]
 
 
-def pasos(ed):
-    """Los cambios como pasos de PhotoCraft: primero fotos, luego textos y capas visibles."""
+def ajustar_ids(ed, info):
+    """Las ediciones se guardan por número de capa, y ese número cambia si el PSD se vuelve a guardar con capas
+    nuevas. Si en ese número ya no está la capa editada (otro nombre, o no es texto), se busca por nombre (y por
+    texto original); si no aparece, esa edición se salta en vez de romper el dibujo."""
+    capas = {}
+
+    def recorrer(ls):
+        for l in ls:
+            capas[str(l["id"])] = l
+            recorrer(l.get("children") or [])
+    recorrer(info.get("layers") or [])
+    nombres, originales = ed.get("nombres") or {}, ed.get("originales") or {}
+
+    def sirve(capa, lid, texto):
+        if capa is None or (nombres.get(lid) and capa.get("name") != nombres[lid]):
+            return False
+        if texto and capa.get("kind") != "Type":
+            return False
+        return not (texto and lid in originales and (capa.get("text") or {}).get("text", originales[lid]) != originales[lid])
+
+    nuevo_id, usados = {}, set()
+    for clave in ("textos", "visibles", "imagenes"):
+        for lid in ed.get(clave) or {}:
+            if lid in nuevo_id:
+                continue
+            texto = clave == "textos"
+            if sirve(capas.get(lid), lid, texto):
+                nuevo_id[lid] = lid
+            elif nombres.get(lid):
+                otro = next((i for i, c in capas.items() if i not in usados and sirve(c, lid, texto)
+                             and c.get("name") == nombres[lid]), None)
+                nuevo_id[lid] = otro
+            else:
+                nuevo_id[lid] = None
+            if nuevo_id[lid]:
+                usados.add(nuevo_id[lid])
+    if all(a == b for a, b in nuevo_id.items()):
+        return ed
+    out = dict(ed)
+    for clave in ("textos", "visibles", "imagenes", "nombres", "originales"):
+        out[clave] = {nuevo_id[lid]: v for lid, v in (ed.get(clave) or {}).items()
+                      if nuevo_id.get(lid, lid)} if clave in ("textos", "visibles", "imagenes") else \
+                     {nuevo_id.get(lid) or lid: v for lid, v in (ed.get(clave) or {}).items()}
+    return out
+
+
+def pasos(ed, info=None):
+    """Los cambios como pasos de PhotoCraft: primero fotos, luego textos y capas visibles.
+    Con info (lo que devuelve Sesion.abrir) se comprueba que cada número de capa siga siendo la misma capa."""
+    if info is not None:
+        ed = ajustar_ids(ed, info)
     p = []
     for lid, ruta in (ed.get("imagenes") or {}).items():
         p.append(("doc.replaceSmartObject", {"layer": int(lid), "path": ruta}))
